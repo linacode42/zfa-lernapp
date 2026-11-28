@@ -51,6 +51,8 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
 .row select{flex:none;font:inherit;font-size:15px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:52%}
 .row.ok{border-color:var(--ok);background:var(--okb)}.row.bad{border-color:var(--bad);background:var(--badb)}
 .row small{display:block;font-size:12px;color:var(--ok);font-weight:600}
+.row small.dz{color:var(--mut);font-weight:500}
+.row input.pos{flex:none;width:96px;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
 .legend{font-size:13px;color:var(--mut);margin:0 0 10px}
 .inp{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
 .inp input{flex:1;font:inherit;font-size:20px;border:0;background:transparent;color:var(--ink);outline:none;min-width:0}
@@ -287,11 +289,52 @@ const FAELLE = [
  {t:"rech",p:2,s:"<b>Beispielwerte!</b> Die ZFA Jessica verdient 2.600,00 € brutto. Ihr werden 9,3 % für die Rentenversicherung abgezogen.",q:"Ermitteln Sie, wie viel die Rentenversicherung aufgrund von Jessicas Arbeitsverhältnis <b>insgesamt</b> erhält.",a:483.6,unit:"€",weg:"Arbeitnehmeranteil: 2.600,00 € × 9,3 / 100 = 241,80 €. Der Arbeitgeber zahlt denselben Betrag. Insgesamt: 241,80 € + 241,80 € = 483,60 €",w:"Signalwort „insgesamt“: Arbeitnehmer- UND Arbeitgeberanteil. Wer nur 241,80 € einträgt, ist in die Falle getappt."},
  {t:"rech",p:1,s:"In ihrer ersten Klassenarbeit hat Mia 46 von 80 Punkten erreicht.",q:"Berechnen Sie, wie viel Prozent das sind.",a:57.5,unit:"%",weg:"p = W × 100 / G = 46 × 100 / 80 = 57,5 %",w:"Prozentsatz gesucht: p = W × 100 / G."},
  {t:"offen",p:3,q:"Nennen Sie 3 Aufstiegsfortbildungen für die ZFA. Geben Sie dabei keine Abkürzungen an.",l:["Zahnmedizinische Prophylaxeassistentin","Zahnmedizinische Fachassistentin","Zahnmedizinische Verwaltungsassistentin","Dentalhygienikerin"],w:"„keine Abkürzungen“: ZMP, ZMF, ZMV oder DH würden hier keinen Punkt geben."}
+ ]},
+{key:"abr1", grp:"Abrechnung (BEMA & GOZ)", lf:"BEMA", c:"#0e7490", titel:"Kassenabrechnung: Füllung und Zahnstein",
+ sit:"Herr Okafor (45) ist bei der AOK Niedersachsen versichert. Am 06.01. kommt er zur Kontrolle, am 13.01. bekommt er eine Füllung. Du machst die Abrechnung.",
+ a:[
+ {t:"abr",q:"Tragen Sie die BEMA-Positionen (Nummer oder Kürzel) ein.",items:[["06.01.","","Eingehende Untersuchung",["01","u"],"01 (U)"],["06.01.","","Beratung",["ä1","a1"],"Ä1"],["06.01.","36, 37","Röntgen: 2 Einzelaufnahmen",["ä925a","925a"],"Ä925a"],["06.01.","36","Sensibilitätsprüfung",["8","vipr"],"8 (ViPr)"],["13.01.","36","Leitungsanästhesie",["41a","l1"],"41a (L1)"],["13.01.","36","Füllung mo",["13b","f2"],"13b (F2)"],["13.01.","","Zahnstein entfernen",["107","zst"],"107 (Zst)"]],w:"Leistungen immer dem Datum und Zahn zuordnen. Bei Füllungen zählt die Anzahl der Flächen: mo = zwei Flächen = F2."},
+ {t:"ein",q:"Herr Okafor kommt am 20.02. wieder zur Kontrolle. Darf die 01 erneut abgerechnet werden?",o:["Nein, frühestens im nächsten Kalenderhalbjahr und nach mindestens 4 Monaten","Ja, einmal pro Quartal","Ja, bei jedem Besuch","Ja, wenn der Patient es wünscht","Nein, nur einmal im Leben"],a:[0],w:"01: 1× je Kalenderhalbjahr, frühestens nach 4 Monaten."},
+ {t:"zwei",q:"Welche <b>zwei</b> Aussagen zur Zahnsteinentfernung (Zst, 107) treffen zu?",o:["Sie ist 1× pro Kalenderjahr Kassenleistung.","Sie wird je Sitzung berechnet, nicht je Zahn.","Sie wird je Zahn berechnet.","Sie ist 1× pro Quartal Kassenleistung.","Sie ist nur bei Privatpatienten abrechenbar."],a:[0,1],w:"Zst: je Sitzung, einmal im Kalenderjahr. Die PZR ist dagegen keine Kassenleistung."},
+ {t:"offen",p:2,s:"Herr Okafor möchte an Zahn 36 lieber eine hochwertige Kompositfüllung in Mehrschichttechnik.",q:"Nennen Sie 2 Voraussetzungen für eine Mehrkostenvereinbarung.",l:["Schriftliche Vereinbarung","Abschluss VOR Beginn der Behandlung","Patient wird über die Kosten aufgeklärt"],w:"§ 28 Abs. 2 SGB V. Je richtige Voraussetzung 1 Punkt."},
+ {t:"rech",p:2,s:"<b>Beispielwerte!</b> Die Kompositfüllung kostet nach GOZ 2080 insgesamt 98,00 €. Die vergleichbare Kassenfüllung F2 bringt 41,50 €.",q:"Berechnen Sie, wie viel Herr Okafor selbst bezahlen muss.",a:56.5,unit:"€",weg:"98,00 € (GOZ) − 41,50 € (BEMA-Anteil der Kasse) = 56,50 €",w:"Bei der Mehrkostenvereinbarung zahlt die Kasse die vergleichbare Kassenleistung, der Patient den Unterschied."}
+ ]},
+{key:"abr2", grp:"Abrechnung (BEMA & GOZ)", lf:"GOZ", c:"#7c3aed", titel:"Privatrechnung nach GOZ",
+ sit:"Frau Brandt (38) ist privat versichert. Sie kommt mit Schmerzen an Zahn 24. Dr. Hansen untersucht, röntgt und legt eine dreiflächige Kompositfüllung (mod) in Adhäsivtechnik.",
+ a:[
+ {t:"abr",q:"Tragen Sie die GOZ- bzw. GOÄ-Nummern ein.",items:[["03.02.","","Eingehende Untersuchung",["0010","10"],"GOZ 0010"],["03.02.","24","Röntgen-Einzelaufnahme",["5000","goä5000"],"GOÄ 5000"],["03.02.","24","Infiltrationsanästhesie",["0090","90"],"GOZ 0090"],["03.02.","24","Kompositfüllung adhäsiv, mod",["2100"],"GOZ 2100"]],w:"Adhäsive Kompositfüllungen: 2060, 2080, 2100, 2120 (ein- bis mehr als dreiflächig). Röntgen steht in der GOÄ."},
+ {t:"rech",p:2,s:"<b>Rechenbeispiel:</b> Eine GOZ-Leistung hat 100 Punkte. Der Punktwert beträgt 5,62421 Cent.",q:"Berechnen Sie das Honorar bei Faktor 2,3 (auf 2 Stellen gerundet).",a:12.94,unit:"€",weg:"100 × 0,0562421 € × 2,3 = 12,9357 € ≈ 12,94 €",w:"Formel: Punktzahl × Punktwert × Steigerungsfaktor. Erst am Ende runden."},
+ {t:"ein",q:"Welcher Steigerungsfaktor ist bei GOZ-Leistungen der Regelhöchstsatz?",o:["2,3","1,0","1,8","3,5","2,5"],a:[0],w:"Bis 2,3 ohne Begründung. 1,8 und 2,5 gelten für technische GOÄ-Leistungen (z. B. Röntgen)."},
+ {t:"offen",p:2,s:"Die Füllung war sehr schwierig, weil der Zahn tief zerstört war. Dr. Hansen berechnet die 2100 mit Faktor 3,0.",q:"Erläutern Sie, was dafür auf der Rechnung stehen muss.",l:["Eine schriftliche Begründung, weil der Faktor über 2,3 liegt (§ 10 GOZ)","Die Begründung muss verständlich und nachvollziehbar sein, z. B. besondere Schwierigkeit oder hoher Zeitaufwand"],w:"Über 2,3 bis 3,5: Begründung auf der Rechnung. Über 3,5: abweichende Vereinbarung VOR der Behandlung."},
+ {t:"ein",q:"Frau Brandt bekommt eine Leistung, die in der GOZ nicht beschrieben ist. Wie wird sie berechnet?",o:["Analog nach einer gleichwertigen GOZ-Leistung","Nach BEMA","Gar nicht","Nach Stundenlohn","Nach dem Preis eines Zahnlabors"],a:[0],w:"§ 6 Abs. 1 GOZ: Analogberechnung nach Art, Kosten und Zeitaufwand gleichwertiger Leistung."},
+ {t:"ein",q:"Dr. Hansen möchte für eine Behandlung den Faktor 4,0 berechnen. Was trifft zu?",o:["Er braucht vorher eine schriftliche abweichende Vereinbarung mit Frau Brandt","Eine Begründung auf der Rechnung reicht","Die Zahnärztekammer muss zustimmen","Faktor 4,0 ist automatisch erlaubt","Die private Krankenversicherung legt den Faktor fest"],a:[0],w:"§ 2 GOZ: Über 3,5 nur mit Vereinbarung, die VOR der Behandlung schriftlich getroffen wird."}
+ ]},
+{key:"abr3", grp:"Abrechnung (BEMA & GOZ)", lf:"BEMA", c:"#b45309", titel:"Chirurgie und Prophylaxe (Kasse)",
+ sit:"Bei Herrn Krüger (60, Kassenpatient) werden heute die Zähne 12 und 46 entfernt. Später am Tag kommt die 12-jährige Lena mit ihrer Mutter zur Prophylaxe.",
+ a:[
+ {t:"abr",q:"Tragen Sie die BEMA-Positionen für Herrn Krüger ein.",items:[["10.03.","12","Infiltrationsanästhesie",["40","i"],"40 (I)"],["10.03.","12","Extraktion (einwurziger Zahn)",["43","x1"],"43 (X1)"],["10.03.","46","Extraktion (mehrwurzeliger Zahn)",["44","x2"],"44 (X2)"],["12.03.","46","Nachbehandlung, Tamponade gewechselt",["38","n"],"38 (N)"]],w:"X1 = einwurzelig, X2 = mehrwurzelig, X3 = tief frakturiert. N (38) = Nachbehandlung nach einem chirurgischen Eingriff."},
+ {t:"zuord",q:"Ordnen Sie die Extraktionen zu!",kat:["X1 (43)","X2 (44)","X3 (45)"],items:[["Zahn 11 wird entfernt",0],["Zahn 36 wird entfernt",1],["Zahn 26 wird entfernt",1],["Tief abgebrochener Zahn 15 wird entfernt",2],["Zahn 43 wird entfernt",0]],w:"Frontzähne und Eckzähne haben eine Wurzel (X1). Molaren sind mehrwurzelig (X2). Tief frakturiert = X3."},
+ {t:"abr",s:"Lena (12) ist gesetzlich versichert.",q:"Tragen Sie die BEMA-Positionen für Lenas Individualprophylaxe ein.",items:[["10.03.","","Mundhygienestatus",["ip1"],"IP1"],["10.03.","","Mundgesundheitsaufklärung",["ip2"],"IP2"],["10.03.","","Lokale Fluoridierung",["ip4"],"IP4"],["10.03.","36","Versiegelung kariesfreier Fissuren",["ip5"],"IP5"]],w:"IP1 Status, IP2 Aufklärung, IP4 Fluoridierung, IP5 Fissurenversiegelung."},
+ {t:"ein",q:"Bis zu welchem Alter gibt es die Individualprophylaxe (IP1, IP2, IP4) als Kassenleistung?",o:["Vom 6. bis zum 18. Geburtstag","Nur bis zum 6. Geburtstag","Lebenslang","Nur bis zum 12. Geburtstag","Ab dem 18. Geburtstag"],a:[0],w:"IP-Leistungen sind für Kinder und Jugendliche ab 6 bis unter 18 Jahren. Für kleinere Kinder gibt es eigene Früherkennungsuntersuchungen."},
+ {t:"ein",q:"Welche Zähne dürfen nach IP5 versiegelt werden?",o:["Kariesfreie Fissuren der bleibenden Molaren (6er und 7er)","Alle Milchzähne","Alle Prämolaren und Molaren","Nur die Weisheitszähne","Jeder Zahn mit Karies"],a:[0],w:"IP5 = Versiegelung kariesfreier Fissuren und Grübchen der bleibenden großen Backenzähne 6 und 7."},
+ {t:"ein",q:"Lenas Mutter (42) möchte eine professionelle Zahnreinigung. Wie wird sie abgerechnet?",o:["Privat nach GOZ 1040","Nach BEMA 107 (Zst)","Nach IP1","Als Kassenleistung 1× im Jahr","Gar nicht"],a:[0],w:"Die PZR ist keine Kassenleistung für Erwachsene. Abrechnung nach GOZ 1040 (je Zahn). Manche Kassen erstatten freiwillig einen Teil."}
+ ]},
+{key:"abr4", grp:"Abrechnung (BEMA & GOZ)", lf:"ZE", c:"#be185d", titel:"Zahnersatz und Festzuschüsse",
+ sit:"Frau Meyer (55, Kassenpatientin) braucht neuen Zahnersatz. Sie hat ein Bonusheft und fragt dich, was die Krankenkasse bezahlt.",
+ a:[
+ {t:"ein",q:"Was muss die Praxis vor der Zahnersatz-Behandlung bei der Krankenkasse einreichen?",o:["Einen Heil- und Kostenplan (HKP)","Eine Mehrkostenvereinbarung","Eine Überweisung","Die Patientenakte","Nichts, die Rechnung kommt danach"],a:[0],w:"Der HKP wird vor Beginn bei der Kasse eingereicht. Die Kasse setzt darauf den Festzuschuss fest."},
+ {t:"ein",q:"Wie lange ist ein genehmigter Heil- und Kostenplan gültig?",o:["6 Monate","4 Wochen","3 Monate","1 Jahr","2 Jahre"],a:[0],w:"Innerhalb von 6 Monaten muss der Zahnersatz eingegliedert sein, sonst wird ein neuer HKP nötig."},
+ {t:"zuord",q:"Ordnen Sie die Befunde der Befundklasse zu!",kat:["Befundklasse 1","Befundklasse 2","Befundklasse 4","Befundklasse 6","Befundklasse 7"],items:[["Zahn 26 ist stark zerstört und braucht eine Krone",0],["Zahn 45 fehlt, Lücke zwischen 44 und 46",1],["Der Oberkiefer ist komplett zahnlos",2],["Die Prothese ist gebrochen und muss repariert werden",3],["Die Krone auf einem Implantat muss erneuert werden",4]],w:"1 = erhaltungswürdiger, stark zerstörter Zahn. 2 = zahnbegrenzte Lücke. 4 = zahnloser Kiefer. 6 = Wiederherstellung/Reparatur. 7 = Suprakonstruktion auf Implantaten."},
+ {t:"zuord",q:"Ordnen Sie zu, um welche Versorgungsart es sich handelt!",kat:["Regelversorgung","gleichartige Versorgung","andersartige Versorgung"],items:[["Brücke genau nach den Richtlinien der Kasse",0],["Krone wie in der Regelversorgung, aber zusätzlich keramisch verblendet",1],["Implantatkrone statt einer Brücke",2],["Kasse zahlt den Festzuschuss an die Patientin, Rechnung komplett nach GOZ",2],["Festzuschuss bleibt, nur die Mehrkosten werden nach GOZ berechnet",1]],w:"Gleichartig = Regelversorgung plus Extras. Andersartig = eine ganz andere Versorgungsform."},
+ {t:"rech",p:2,s:"<b>Beispielwerte!</b> Die Regelversorgung für Frau Meyer kostet laut Festzuschuss-Tabelle 1.200,00 €. Ihr Bonusheft ist seit 10 Jahren lückenlos.",q:"Berechnen Sie den Festzuschuss der Krankenkasse.",a:900,unit:"€",weg:"Festzuschuss 60 % + Bonus bei 10 Jahren = 75 %. 1.200,00 € × 75 / 100 = 900,00 €",w:"60 % ohne Bonus, 70 % bei 5 Jahren, 75 % bei 10 Jahren lückenlosem Bonusheft."},
+ {t:"ein",q:"Wie hoch ist der Festzuschuss mit 5 Jahren lückenlosem Bonusheft?",o:["70 % der Regelversorgung","60 % der Regelversorgung","75 % der Regelversorgung","50 % der Regelversorgung","100 % der Regelversorgung"],a:[0],w:"60 % Grundzuschuss, +10 Prozentpunkte nach 5 Jahren, +15 Prozentpunkte nach 10 Jahren."},
+ {t:"offen",p:2,q:"Frau Meyers Sohn (16) möchte auch ein Bonusheft führen. Nennen Sie 2 Regeln, damit der Bonus später zählt.",l:["Unter 18 Jahren: 1× je Kalenderhalbjahr zur Untersuchung","Ab 18 Jahren: 1× pro Kalenderjahr zur Untersuchung","Die Untersuchungen lückenlos im Bonusheft eintragen lassen"],w:"Lückenlos ist das Zauberwort. Fehlt ein Eintrag, kann der Bonus verloren gehen."},
+ {t:"ein",q:"Frau Meyer hat ein sehr geringes Einkommen (Härtefall). Was zahlt die Kasse?",o:["Den doppelten Festzuschuss, höchstens die tatsächlichen Kosten der Regelversorgung","Nichts","Nur 60 %","Den dreifachen Festzuschuss","Den Zahnersatz in jeder gewünschten Ausführung"],a:[0],w:"Härtefall: doppelter Festzuschuss, also bis zu 100 % der Regelversorgung. Wählt die Patientin teureren Zahnersatz, zahlt sie die Mehrkosten selbst."}
  ]}
 ];
 
 // ---------- Speicher (nur auf diesem Gerät)
-const ICO={lf2:"🤝",lf3:"🧼",lf4:"🦷",lf5:"🔬",wiso:"💼"};
+const ICO={lf2:"🤝",lf3:"🧼",lf4:"🦷",lf5:"🔬",wiso:"💼",abr1:"🧾",abr2:"💳",abr3:"🪥",abr4:"👑"};
 const KEY="zfaLF_pruefung";
 let S={best:{},op:0,hl:true,runs:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
@@ -300,14 +343,14 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const $=document.getElementById("app");
 const ABC="ABCDEFGH";
 let run=null, confirmReset=false;
-const soll=t=>t.t==="ein"?1:t.t==="zwei"?2:(t.t==="zuord"||t.t==="reihe")?t.items.length:t.p;
+const soll=t=>t.t==="ein"?1:t.t==="zwei"?2:(t.t==="zuord"||t.t==="reihe"||t.t==="abr")?t.items.length:t.p;
 
 // Signalwörter markieren (nur im Text, nicht in HTML-Tags)
 const HL=/(Nennen Sie|Geben Sie|Listen Sie|Beschreiben Sie|Erläutern Sie|Begründen Sie|Berechnen Sie|Ermitteln Sie|Ordnen Sie|Bringen Sie|Unterscheiden Sie|NICHT|keine Abkürzungen|genau|insgesamt|höchstens|mindestens|zwei\b|alle\b|\b[2-9]\b(?= [A-ZÄÖÜ]))/g;
 function hl(s){if(!S.hl)return s;return s.split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(HL,"<mark>$1</mark>")).join("")}
 
 function home(){
-  const total=FAELLE.reduce((n,f)=>n+f.a.length,0);
+  const total=FAELLE.filter(f=>!f.grp).reduce((n,f)=>n+f.a.length,0);let grp="";
   let h=`<div class="nav"><a href="index.html">‹ Startseite</a><a href="patienten.html">Fachkunde-Quiz ›</a></div>
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Prüfung üben</h1>${FX.themeBtn()}</div><p class="sub">Aufgaben im Stil der Kammerprüfung Niedersachsen &nbsp;${FX.dayPill()}</p>
   <div class="box why"><b class="h">💡 Warum das hilft</b>In der Prüfung weißt du oft mehr, als du Punkte bekommst. Punkte gehen verloren, weil man unter Stress die Aufgabe falsch liest: „Nennen“ statt „Erläutern“, das NICHT überlesen, Abkürzungen trotz „keine Abkürzungen“. Hier übst du genau das.</div>
@@ -317,6 +360,7 @@ function home(){
    <div class="btns"><button class="btn" onclick="ops()">📖 Erklärung</button><button class="btn p" onclick="opQuiz()">▶ Training</button></div></div>
   <h3 class="sec">2 · Prüfungsfälle (${total} Aufgaben)</h3>`;
   FAELLE.forEach(f=>{
+    if(f.grp&&f.grp!==grp){grp=f.grp;h+=`<h3 class="sec">3 · ${grp}</h3><div class="box tip"><b class="h">🧾 So geht's</b>Wie im Muster der ZKN: Datum, Zahn und Leistung stehen da, du trägst die Position ein. BEMA als Nummer oder Kürzel (z. B. 13b oder F2), GOZ/GOÄ als Nummer.</div>`}
     const b=S.best[f.key], sp=f.a.reduce((n,t)=>n+soll(t),0);
     h+=`<div class="lf" style="--c:${f.c}"><div class="tag">${f.lf} · ${f.a.length} AUFGABEN · ${sp} PUNKTE</div><h3>${ICO[f.key]} ${f.titel}</h3>
     <div class="bar"><i style="width:${b||0}%"></i></div><div class="meta">${b==null?"Noch nicht bearbeitet":"Bestes Ergebnis: "+b+" %"+(b>=50?" ✓":"")}</div>
@@ -379,7 +423,7 @@ function startFall(k){
   <button class="btn p wide" style="--c:${f.c}" onclick="showT()">▶ Los geht's</button>`;
   $.innerHTML=h;scrollTo(0,0);
 }
-const INSTR={ein:"→ Tragen Sie die Zahl der richtigen Antwortoption ein.",zwei:"(A:2) → Tragen Sie die Zahlen der zwei richtigen Antwortoptionen ein.",zuord:"→ Tragen Sie jeweils den passenden Buchstaben ein.",reihe:"→ Tragen Sie die Ziffern in der richtigen Reihenfolge ein (1 = zuerst).",rech:"→ Tragen Sie das errechnete Ergebnis ein.",offen:"→ Schreiben Sie Ihre Antwort auf (Zettel oder Feld unten)."};
+const INSTR={ein:"→ Tragen Sie die Zahl der richtigen Antwortoption ein.",zwei:"(A:2) → Tragen Sie die Zahlen der zwei richtigen Antwortoptionen ein.",zuord:"→ Tragen Sie jeweils den passenden Buchstaben ein.",reihe:"→ Tragen Sie die Ziffern in der richtigen Reihenfolge ein (1 = zuerst).",rech:"→ Tragen Sie das errechnete Ergebnis ein.",abr:"→ Tragen Sie die Positionen in die Kästchen ein.",offen:"→ Schreiben Sie Ihre Antwort auf (Zettel oder Feld unten)."};
 function showT(){
   const r=run,f=r.f,t=r.tasks[r.i],n=r.tasks.length;r.done=false;r.sel=[];
   let h=`<div class="top"><button class="back" onclick="home()">‹</button><div class="t">${f.titel}<small>${f.lf} · Prüfungsfall</small></div></div>
@@ -395,6 +439,9 @@ function showT(){
     h+=`<button class="btn p wide" style="--c:${f.c}" onclick="checkT()">Prüfen</button>`;
   } else if(t.t==="reihe"){
     t.rows.forEach((ri,j)=>{h+=`<div class="row" id="r${j}"><span>${t.items[ri]}</span><select id="s${j}"><option value="">?</option>${t.items.map((_,i)=>`<option value="${i}">${i+1}</option>`).join("")}</select></div>`});
+    h+=`<button class="btn p wide" style="--c:${f.c}" onclick="checkT()">Prüfen</button>`;
+  } else if(t.t==="abr"){
+    t.items.forEach((it,j)=>{h+=`<div class="row" id="r${j}"><span><small class="dz">${it[0]}${it[1]?" · Zahn "+it[1]:""}</small>${it[2]}</span><input class="pos" id="s${j}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pos."></div>`});
     h+=`<button class="btn p wide" style="--c:${f.c}" onclick="checkT()">Prüfen</button>`;
   } else if(t.t==="rech"){
     h+=`<div class="inp"><input id="num" inputmode="decimal" placeholder="0,00" autocomplete="off"><b>${t.unit}</b></div>
@@ -414,6 +461,7 @@ function pickT(j){
   document.querySelectorAll(".opt").forEach((b,i)=>b.classList.toggle("sel",r.sel.includes(i)));
   document.getElementById("chk").disabled=r.sel.length!==2;
 }
+const pn=s=>String(s).toLowerCase().replace(/ä/g,"a").replace(/[\s.()\-]/g,"").replace(/^(goz|goa|bema|nr)/,"");
 function num(s){s=String(s).replace(/[\s€%]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");return parseFloat(s)}
 const eur=x=>x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
 function checkT(){
@@ -429,6 +477,13 @@ function checkT(){
       const v=document.getElementById("s"+j).value, want=t.t==="zuord"?t.items[ri][1]:ri, ok=v!==""&&+v===want, row=document.getElementById("r"+j);
       if(ok)pts++;row.classList.add(ok?"ok":"bad");document.getElementById("s"+j).disabled=true;
       if(!ok)row.querySelector("span").insertAdjacentHTML("beforeend",`<small>richtig: ${t.t==="zuord"?ABC[want]+" · "+t.kat[want]:want+1}</small>`);
+    });
+    fb=pts===soll(t)?"✓ Alles richtig!":`${pts} von ${soll(t)} richtig`;
+  } else if(t.t==="abr"){
+    t.items.forEach((it,j)=>{
+      const inp=document.getElementById("s"+j),ok=it[3].map(pn).includes(pn(inp.value)),row=document.getElementById("r"+j);
+      if(ok)pts++;row.classList.add(ok?"ok":"bad");inp.disabled=true;
+      if(!ok)row.querySelector("span").insertAdjacentHTML("beforeend",`<small>richtig: ${it[4]}</small>`);
     });
     fb=pts===soll(t)?"✓ Alles richtig!":`${pts} von ${soll(t)} richtig`;
   } else if(t.t==="rech"){
