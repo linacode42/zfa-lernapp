@@ -360,7 +360,7 @@ function home(){
    <div class="btns"><button class="btn" onclick="ops()">📖 Erklärung</button><button class="btn p" onclick="opQuiz()">▶ Training</button></div></div>
   <h3 class="sec">2 · Prüfungsfälle (${total} Aufgaben)</h3>`;
   FAELLE.forEach(f=>{
-    if(f.grp&&f.grp!==grp){grp=f.grp;h+=`<h3 class="sec">3 · ${grp}</h3><div class="box tip"><b class="h">🧾 So geht's</b>Wie im Muster der ZKN: Datum, Zahn und Leistung stehen da, du trägst die Position ein. BEMA als Nummer oder Kürzel (z. B. 13b oder F2), GOZ/GOÄ als Nummer.</div>`}
+    if(f.grp&&f.grp!==grp){grp=f.grp;h+=`<h3 class="sec">3 · ${grp}</h3><div class="box tip"><b class="h">🧾 So geht's</b>Wie im Muster der ZKN: Datum, Zahn und Leistung stehen da, du trägst die Position ein. BEMA als Nummer oder Kürzel (z. B. 13b oder F2), GOZ/GOÄ als Nummer.<br><a href="abrechnung.html" style="color:inherit;font-weight:700">📚 Erst üben? Zum Abrechnungs-Quiz ›</a></div>`}
     const b=S.best[f.key], sp=f.a.reduce((n,t)=>n+soll(t),0);
     h+=`<div class="lf" style="--c:${f.c}"><div class="tag">${f.lf} · ${f.a.length} AUFGABEN · ${sp} PUNKTE</div><h3>${ICO[f.key]} ${f.titel}</h3>
     <div class="bar"><i style="width:${b||0}%"></i></div><div class="meta">${b==null?"Noch nicht bearbeitet":"Bestes Ergebnis: "+b+" %"+(b>=50?" ✓":"")}</div>
