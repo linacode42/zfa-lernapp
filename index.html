@@ -509,6 +509,400 @@ const TOPICS = [
  ]
 },
 {
+ id:"lf1_ausb", grp:"lf1", ico:"🎓", title:"Deine Ausbildung", sub:"Duales System, BBiG, Probezeit",
+ learn:`
+<h2>🎓 Deine Ausbildung</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Du sollst deine Rechte und Pflichten kennen. Dann weißt du, was in deinem Vertrag stehen muss, was die Praxis von dir verlangen darf und was nicht. Das kommt in LF 1 und in der Prüfung (WiSo) dran.</div>
+<h3>Duales System</h3>
+<p>Zwei Lernorte: <b>Ausbildungspraxis</b> (Praxis) und <b>Berufsschule</b> (Theorie). Die Ausbildung dauert in der Regel <b>3 Jahre</b>.</p>
+<h3>Wer regelt was?</h3>
+<ul>
+<li><b>Berufsbildungsgesetz (BBiG):</b> das wichtigste Gesetz für die Ausbildung.</li>
+<li><b>Ausbildungsordnung ZFA:</b> was du lernen musst.</li>
+<li><b>Zahnärztekammer Niedersachsen (ZKN):</b> zuständige Stelle. Sie trägt den Vertrag ein, überwacht die Ausbildung und nimmt die Prüfungen ab.</li>
+<li><b>Jugendarbeitsschutzgesetz (JArbSchG):</b> gilt zusätzlich für Azubis unter 18.</li>
+</ul>
+<h3>Der Ausbildungsvertrag</h3>
+<ul>
+<li>Muss <b>schriftlich</b> festgehalten werden (vor Beginn der Ausbildung).</li>
+<li>Inhalt u. a.: Beginn und Dauer, Probezeit, Arbeitszeit, Vergütung, Urlaub, Kündigungsvoraussetzungen.</li>
+<li>Unterschreiben: Ausbildender, Azubi und bei Minderjährigen die <b>Eltern</b> (gesetzliche Vertreter).</li>
+<li><b>Probezeit:</b> mindestens 1, höchstens <b>4 Monate</b>.</li>
+</ul>
+<h3>Pflichten</h3>
+<table>
+<tr><th>Azubi</th><th>Ausbildender (Praxis)</th></tr>
+<tr><td>Lernpflicht, Berufsschule besuchen</td><td>Ausbilden, Ausbildungsmittel kostenlos stellen</td></tr>
+<tr><td>Weisungen befolgen</td><td>Für die Berufsschule freistellen</td></tr>
+<tr><td>Schweigepflicht, Ordnung</td><td>Vergütung zahlen</td></tr>
+<tr><td>Ausbildungsnachweis (Berichtsheft) führen</td><td>Zeugnis am Ende ausstellen</td></tr>
+</table>
+<h3>Kündigung</h3>
+<ul>
+<li><b>In der Probezeit:</b> jederzeit, ohne Frist, von beiden Seiten.</li>
+<li><b>Nach der Probezeit:</b> Ausbildender nur aus <b>wichtigem Grund</b>. Azubi auch mit <b>4 Wochen</b> Frist, wenn sie den Beruf aufgibt oder wechselt.</li>
+<li>Immer <b>schriftlich</b>, nach der Probezeit mit Angabe der Gründe.</li>
+</ul>
+<h3>Jugendarbeitsschutz (unter 18)</h3>
+<ul>
+<li>Höchstens 8 Stunden am Tag, 40 Stunden in der Woche.</li>
+<li>Ein Berufsschultag mit mehr als 5 Unterrichtsstunden (je 45 Minuten) zählt einmal pro Woche als 8 Stunden Arbeitszeit.</li>
+<li>Urlaub: unter 16 Jahre 30, unter 17 Jahre 27, unter 18 Jahre 25 Werktage.</li>
+</ul>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Die Probezeit ist <b>höchstens 4 Monate</b>, nicht 6 wie oft bei normalen Arbeitsverträgen. Und: Die zuständige Stelle ist die <b>Zahnärztekammer</b>, nicht die IHK und nicht die KZV.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b><b>Dual</b> = <b>zwei</b> wie ein Duett: Praxis und Schule. Probezeit: „<b>1 bis 4</b>, dann bleibst du hier.“</div>`,
+ cards:[
+  ["Was bedeutet duales System?","Ausbildung an zwei Lernorten: Praxis und Berufsschule"],
+  ["Wichtigstes Gesetz für die Ausbildung?","Berufsbildungsgesetz (BBiG)"],
+  ["Zuständige Stelle für die ZFA-Ausbildung?","Die Zahnärztekammer (in Niedersachsen: ZKN)"],
+  ["Wie lang ist die Probezeit?","Mindestens 1, höchstens 4 Monate"],
+  ["Wer unterschreibt den Vertrag einer 17-Jährigen?","Ausbildender, Azubi und die Eltern"],
+  ["Kündigung in der Probezeit?","Jederzeit, ohne Frist, schriftlich"],
+  ["Kündigung durch den Azubi nach der Probezeit?","Mit 4 Wochen Frist, wenn sie den Beruf aufgibt oder wechselt"],
+  ["Was ist der Ausbildungsnachweis?","Das Berichtsheft, das der Azubi führen muss"]
+ ],
+ quiz:[
+  {q:"Was versteht man unter dem dualen System?",o:["Ausbildung in zwei Praxen","Ausbildung in Praxis und Berufsschule","Zwei Prüfungen am Ende","Ausbildung mit Studium"],a:1,w:"Dual = zwei Lernorte: Ausbildungspraxis und Berufsschule."},
+  {q:"Welches Gesetz regelt die Berufsausbildung hauptsächlich?",o:["BGB","BBiG","JArbSchG","SGB V"],a:1,w:"Berufsbildungsgesetz. Das JArbSchG gilt zusätzlich für Minderjährige."},
+  {q:"Wer ist die zuständige Stelle für deine Ausbildung?",o:["Die KZV","Die IHK","Die Zahnärztekammer","Das Arbeitsamt"],a:2,w:"Die Zahnärztekammer trägt Verträge ein, überwacht die Ausbildung und nimmt Prüfungen ab."},
+  {q:"Wie lang darf die Probezeit höchstens sein?",o:["1 Monat","3 Monate","4 Monate","6 Monate"],a:2,w:"BBiG: mindestens 1, höchstens 4 Monate."},
+  {q:"Eine Azubi kündigt in der Probezeit. Was gilt?",o:["4 Wochen Frist","Jederzeit ohne Frist, schriftlich","Nur mit wichtigem Grund","Kündigung ist nicht erlaubt"],a:1,w:"In der Probezeit können beide Seiten jederzeit ohne Frist kündigen, aber schriftlich."},
+  {q:"Was gehört NICHT zu den Pflichten der Azubi?",o:["Berufsschule besuchen","Berichtsheft führen","Ausbildungsmittel selbst kaufen","Schweigepflicht einhalten"],a:2,w:"Ausbildungsmittel muss die Praxis kostenlos stellen."},
+  {q:"Wie viel Urlaub hat eine 16-jährige Azubi mindestens?",o:["24 Werktage","25 Werktage","27 Werktage","30 Werktage"],a:2,w:"JArbSchG: unter 17 Jahre (also mit 16) 27 Werktage. Unter 16: 30, unter 18: 25."},
+  {q:"Wer muss den Ausbildungsvertrag einer 17-Jährigen unterschreiben?",o:["Nur die Azubi","Azubi und Ausbildender","Ausbildender, Azubi und Eltern","Nur die Eltern"],a:2,w:"Minderjährige sind beschränkt geschäftsfähig. Die gesetzlichen Vertreter unterschreiben mit."}
+ ]
+},
+{
+ id:"lf1_gesund", grp:"lf1", ico:"🏥", title:"Das Gesundheitswesen", sub:"Kammer, KZV, Krankenkassen",
+ learn:`
+<h2>🏥 Das Gesundheitswesen</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Die Praxis arbeitet nicht allein. Kammer, KZV und Krankenkassen bestimmen mit, was die Praxis darf und wie sie Geld bekommt. Wer wer ist, wird in fast jeder Arbeit abgefragt.</div>
+<h3>Aufgabenbereiche des Gesundheitswesens</h3>
+<ul>
+<li><b>Prävention</b> (Vorbeugung): z. B. Fissurenversiegelung, Fluoridierung, PZR</li>
+<li><b>Kuration</b> (Heilung): z. B. Füllung, Wurzelbehandlung, Extraktion</li>
+<li><b>Rehabilitation</b> (Wiederherstellung): z. B. Zahnersatz, Kur</li>
+</ul>
+<h3>Wichtige Institutionen</h3>
+<table>
+<tr><th>Wer?</th><th>Mitglieder</th><th>Aufgaben</th></tr>
+<tr><td><b>Zahnärztekammer</b> (ZKN)</td><td>alle Zahnärzte</td><td>Berufsaufsicht, Berufsordnung, Aus- und Fortbildung, ZFA-Prüfungen</td></tr>
+<tr><td><b>KZV</b> (KZVN)</td><td>Vertragszahnärzte</td><td>Kassenabrechnung, Honorar verteilen, Verträge mit Kassen, Notdienst, Versorgung sicherstellen</td></tr>
+<tr><td><b>Krankenkassen</b></td><td>Versicherte</td><td>Leistungen bezahlen</td></tr>
+</table>
+<p>Kammer und KZV sind <b>Körperschaften des öffentlichen Rechts</b> mit <b>Pflichtmitgliedschaft</b>. Auf Bundesebene: Bundeszahnärztekammer (BZÄK) und Kassenzahnärztliche Bundesvereinigung (KZBV).</p>
+<p>Der <b>Gemeinsame Bundesausschuss (G-BA)</b> legt in Richtlinien fest, welche Leistungen die Kassen bezahlen.</p>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Kammer = <b>alle</b> Zahnärzte. KZV = nur <b>Vertragszahnärzte</b> (mit Kassenzulassung). Abrechnung und Notdienst: KZV. Ausbildung und Prüfung: Kammer.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>K<b>Z</b>V = <b>Z</b>ahlt aus (Geld, Kasse). <b>Kammer</b> = <b>K</b>lassenzimmer (Ausbildung, Prüfung, Fortbildung).</div>`,
+ cards:[
+  ["Mitglieder der Zahnärztekammer?","Alle Zahnärzte"],
+  ["Mitglieder der KZV?","Vertragszahnärzte (mit Kassenzulassung)"],
+  ["Wer nimmt die ZFA-Prüfung ab?","Die Zahnärztekammer"],
+  ["Wer organisiert den zahnärztlichen Notdienst?","Die KZV"],
+  ["Was ist Prävention?","Vorbeugung, z. B. Fissurenversiegelung"],
+  ["Was ist Kuration?","Heilung, z. B. Füllung"],
+  ["Was ist Rehabilitation?","Wiederherstellung, z. B. Zahnersatz"],
+  ["Rechtsform von Kammer und KZV?","Körperschaften des öffentlichen Rechts mit Pflichtmitgliedschaft"]
+ ],
+ quiz:[
+  {q:"Wer ist Mitglied der Zahnärztekammer?",o:["Nur Vertragszahnärzte","Alle Zahnärzte","Alle ZFA","Alle Patienten"],a:1,w:"Kammer = alle Zahnärzte. KZV = Vertragszahnärzte."},
+  {q:"Eine ZFA hat eine Frage zur Kassenabrechnung. Wer hilft?",o:["Die Zahnärztekammer","Die KZV","Das Gesundheitsamt","Die Berufsgenossenschaft"],a:1,w:"Alles rund um Kassenabrechnung: KZV."},
+  {q:"Wer nimmt die Abschlussprüfung der ZFA ab?",o:["Die Berufsschule","Die KZV","Die Zahnärztekammer","Die Krankenkasse"],a:2,w:"Die Kammer ist zuständige Stelle für Ausbildung und Prüfung."},
+  {q:"Eine Fissurenversiegelung gehört zu welchem Bereich?",o:["Prävention","Kuration","Rehabilitation","Diagnostik"],a:0,w:"Versiegeln beugt Karies vor: Prävention."},
+  {q:"Eine Füllung gehört zu welchem Bereich?",o:["Prävention","Kuration","Rehabilitation","Verwaltung"],a:1,w:"Die Karies wird behandelt, also geheilt: Kuration."},
+  {q:"Eine Prothese für einen zahnlosen Kiefer gehört zu …",o:["Prävention","Kuration","Rehabilitation","Diagnostik"],a:2,w:"Zahnersatz stellt die Funktion wieder her: Rehabilitation."},
+  {q:"Wer legt fest, welche Leistungen die Kassen bezahlen?",o:["Jede Praxis selbst","Der Gemeinsame Bundesausschuss (G-BA)","Die Zahnärztekammer","Der Patient"],a:1,w:"Der G-BA beschließt Richtlinien für die gesetzliche Krankenversicherung."}
+ ]
+},
+{
+ id:"lf1_sv", grp:"lf1", ico:"🛡️", title:"Sozialversicherung", sub:"5 Zweige und ihre Träger",
+ learn:`
+<h2>🛡️ Sozialversicherung</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Ab deinem ersten Lohn bist du versichert. Du solltest wissen, wofür die Abzüge auf deiner Abrechnung sind und wer bei einem Unfall in der Praxis zahlt.</div>
+<h3>Die 5 Zweige</h3>
+<table>
+<tr><th>Versicherung</th><th>Träger</th><th>Wer zahlt?</th></tr>
+<tr><td>Krankenversicherung</td><td>Krankenkassen (z. B. AOK)</td><td>AG und AN</td></tr>
+<tr><td>Pflegeversicherung</td><td>Pflegekassen (bei den Krankenkassen)</td><td>AG und AN</td></tr>
+<tr><td>Rentenversicherung</td><td>Deutsche Rentenversicherung</td><td>AG und AN je zur Hälfte</td></tr>
+<tr><td>Arbeitslosenversicherung</td><td>Bundesagentur für Arbeit</td><td>AG und AN je zur Hälfte</td></tr>
+<tr><td><b>Unfallversicherung</b></td><td><b>Berufsgenossenschaft</b> (für die Praxis: BGW)</td><td><b>nur der Arbeitgeber</b></td></tr>
+</table>
+<p>BGW = Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege.</p>
+<h3>Unfallversicherung genauer</h3>
+<ul>
+<li>Versichert: <b>Arbeitsunfälle, Wegeunfälle</b> (direkter Weg zur Arbeit oder Schule), <b>Berufskrankheiten</b>.</li>
+<li>Aufgaben: Unfälle verhüten, nach Unfällen heilen und wieder eingliedern, Geldleistungen.</li>
+<li>Nach Arbeitsunfall: zum <b>Durchgangsarzt</b> (D-Arzt).</li>
+</ul>
+<p>Grundprinzip: <b>Solidarität</b>. Alle zahlen ein, wer Hilfe braucht, bekommt sie.</p>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Die Unfallversicherung steht <b>nicht</b> auf deiner Gehaltsabrechnung, weil nur der Arbeitgeber zahlt. Und der Träger heißt <b>genau</b>: Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>„<b>K</b>leine <b>P</b>raxen <b>r</b>ufen <b>a</b>lle <b>U</b>nfälle“: <b>K</b>ranken, <b>P</b>flege, <b>R</b>ente, <b>A</b>rbeitslosen, <b>U</b>nfall.</div>`,
+ cards:[
+  ["Die 5 Zweige der Sozialversicherung?","Kranken, Pflege, Renten, Arbeitslosen, Unfall"],
+  ["Träger der Rentenversicherung?","Deutsche Rentenversicherung"],
+  ["Träger der Arbeitslosenversicherung?","Bundesagentur für Arbeit"],
+  ["Träger der Unfallversicherung für die Praxis?","Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege (BGW)"],
+  ["Wer zahlt die Unfallversicherung?","Nur der Arbeitgeber"],
+  ["Was ist ein Wegeunfall?","Unfall auf dem direkten Weg zur oder von der Arbeit/Schule"],
+  ["Zu wem nach einem Arbeitsunfall?","Zum Durchgangsarzt (D-Arzt)"]
+ ],
+ quiz:[
+  {q:"Welche Versicherung zahlt allein der Arbeitgeber?",o:["Krankenversicherung","Rentenversicherung","Unfallversicherung","Pflegeversicherung"],a:2,w:"Deshalb steht sie nicht auf der Gehaltsabrechnung."},
+  {q:"Wer ist Träger der Unfallversicherung für eine Zahnarztpraxis?",o:["Die AOK","Die BGW","Die Rentenversicherung","Die KZV"],a:1,w:"Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege."},
+  {q:"Wer ist Träger der Arbeitslosenversicherung?",o:["Bundesagentur für Arbeit","Deutsche Rentenversicherung","Krankenkasse","Sozialamt"],a:0,w:"Die Bundesagentur für Arbeit zahlt z. B. Arbeitslosengeld."},
+  {q:"Was ist KEIN Fall für die gesetzliche Unfallversicherung?",o:["Arbeitsunfall","Wegeunfall","Berufskrankheit","Skiunfall im Urlaub"],a:3,w:"Freizeitunfälle sind nicht über die Berufsgenossenschaft versichert."},
+  {q:"Wie viele Zweige hat die gesetzliche Sozialversicherung?",o:["3","4","5","6"],a:2,w:"Kranken, Pflege, Renten, Arbeitslosen, Unfall."},
+  {q:"Eine ZFA sticht sich an einer Kanüle. Zu welchem Arzt geht sie?",o:["Hausarzt","Durchgangsarzt","Zahnarzt","Betriebsrat"],a:1,w:"Arbeitsunfall: Durchgangsarzt (D-Arzt), damit die Berufsgenossenschaft zahlt."}
+ ]
+},
+{
+ id:"lf1_beruf", grp:"lf1", ico:"👩‍⚕️", title:"Beruf ZFA", sub:"Schweigepflicht, Delegation, Fortbildung",
+ learn:`
+<h2>👩‍⚕️ Beruf ZFA</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Du musst wissen, was du in der Praxis machen darfst und was nur der Zahnarzt darf. Und: Die Schweigepflicht gilt für dich vom ersten Tag an.</div>
+<h3>Schweigepflicht</h3>
+<ul>
+<li>Geregelt in <b>§ 203 StGB</b>. Gilt für Zahnarzt und alle Mitarbeiter, auch Azubis.</li>
+<li>Gilt auch nach Ende der Ausbildung und gegenüber Familie und Freunden.</li>
+<li>Nur der <b>Patient</b> kann davon entbinden.</li>
+</ul>
+<h3>Delegation: Was darf die ZFA?</h3>
+<p>Der Zahnarzt darf bestimmte Aufgaben an qualifiziertes Personal <b>delegieren</b> (Zahnheilkundegesetz). Er bleibt verantwortlich.</p>
+<table>
+<tr><th>Delegierbar (mit Qualifikation)</th><th>Nur Zahnarzt</th></tr>
+<tr><td>Röntgenaufnahmen anfertigen (mit Kenntnissen im Strahlenschutz)</td><td>Diagnose stellen</td></tr>
+<tr><td>Beläge entfernen, Fluoridieren, Versiegeln</td><td>Spritzen / Anästhesie</td></tr>
+<tr><td>Abformungen, Provisorien</td><td>Präparieren, Extraktion</td></tr>
+</table>
+<h3>Fortbildung nach der Ausbildung</h3>
+<ul>
+<li><b>ZMP</b> Zahnmedizinische Prophylaxeassistentin</li>
+<li><b>ZMF</b> Zahnmedizinische Fachassistentin</li>
+<li><b>ZMV</b> Zahnmedizinische Verwaltungsassistentin</li>
+<li><b>DH</b> Dentalhygienikerin</li>
+</ul>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Die ZFA darf <b>nie</b> eine Diagnose stellen oder eine Spritze geben, auch nicht wenn der Zahnarzt es erlaubt. Und in der Prüfung heißt es oft: „keine Abkürzungen“. Dann ZMP ausschreiben!</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>Was <b>schneidet, sticht oder entscheidet</b>, macht der Zahnarzt.</div>`,
+ cards:[
+  ["Wo ist die Schweigepflicht geregelt?","§ 203 StGB"],
+  ["Wer kann von der Schweigepflicht entbinden?","Nur der Patient"],
+  ["Was bedeutet Delegation?","Der Zahnarzt überträgt Aufgaben an qualifiziertes Personal, bleibt aber verantwortlich"],
+  ["Darf die ZFA eine Anästhesie geben?","Nein, nur der Zahnarzt"],
+  ["Was heißt ZMP?","Zahnmedizinische Prophylaxeassistentin"],
+  ["Was heißt ZMV?","Zahnmedizinische Verwaltungsassistentin"],
+  ["Was heißt DH?","Dentalhygienikerin"]
+ ],
+ quiz:[
+  {q:"Wo ist die Schweigepflicht geregelt?",o:["§ 110 BGB","§ 203 StGB","§ 20 BBiG","§ 630a BGB"],a:1,w:"Strafgesetzbuch § 203: Verletzung von Privatgeheimnissen."},
+  {q:"Gilt die Schweigepflicht auch für Azubis?",o:["Nein, erst nach der Prüfung","Ja, vom ersten Tag an","Nur gegenüber Fremden","Nur in der Praxis"],a:1,w:"Alle Mitarbeitenden, auch Azubis, und auch nach Ende der Ausbildung."},
+  {q:"Was darf an eine qualifizierte ZFA delegiert werden?",o:["Diagnose stellen","Leitungsanästhesie","Fissurenversiegelung","Zahn extrahieren"],a:2,w:"Versiegeln, Fluoridieren, Beläge entfernen dürfen ZFA mit Qualifikation."},
+  {q:"Wer trägt bei Delegation die Verantwortung?",o:["Die ZFA","Der Zahnarzt","Die Kammer","Der Patient"],a:1,w:"Der Zahnarzt delegiert und bleibt verantwortlich."},
+  {q:"Welche Fortbildung ist auf Verwaltung und Abrechnung ausgerichtet?",o:["ZMP","ZMV","DH","ZMF"],a:1,w:"ZMV = Zahnmedizinische Verwaltungsassistentin."},
+  {q:"Wer kann die ZFA von der Schweigepflicht entbinden?",o:["Der Zahnarzt","Die Eltern der ZFA","Der Patient","Die Polizei"],a:2,w:"Nur der Patient selbst (bei Kindern die Sorgeberechtigten)."}
+ ]
+},
+{
+ id:"lf2_zahn", grp:"lf2", ico:"🦷", title:"Aufbau des Zahnes", sub:"Schmelz, Dentin, Pulpa, Zahnhalteapparat",
+ learn:`
+<h2>🦷 Aufbau des Zahnes</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Alles in der Zahnmedizin baut darauf auf: Karies, Füllung, Wurzelbehandlung, Parodontitis. Wer den Zahn kennt, versteht, was der Zahnarzt macht und warum.</div>
+<h3>Äußere Teile</h3>
+<table>
+<tr><th>Deutsch</th><th>Latein</th><th>Wo?</th></tr>
+<tr><td>Zahnkrone</td><td>Corona dentis</td><td>sichtbar im Mund</td></tr>
+<tr><td>Zahnhals</td><td>Cervix dentis</td><td>Übergang Krone zu Wurzel, am Zahnfleischrand</td></tr>
+<tr><td>Zahnwurzel</td><td>Radix dentis</td><td>steckt im Kieferknochen</td></tr>
+<tr><td>Wurzelspitze</td><td>Apex</td><td>Ende der Wurzel</td></tr>
+</table>
+<h3>Zahnhartsubstanzen und Pulpa</h3>
+<table>
+<tr><th>Gewebe</th><th>Wichtig</th></tr>
+<tr><td><b>Zahnschmelz</b> (Enamelum)</td><td>überzieht die Krone. Härteste Substanz des Körpers, ca. 95 bis 97 % anorganisch (Hydroxylapatit). Keine Nerven, wächst nicht nach.</td></tr>
+<tr><td><b>Zahnbein</b> (Dentin)</td><td>Hauptmasse des Zahnes, ca. 70 % anorganisch. Enthält Dentinkanälchen mit Fortsätzen der Odontoblasten: deshalb schmerzempfindlich. Kann Tertiärdentin bilden.</td></tr>
+<tr><td><b>Wurzelzement</b> (Cementum)</td><td>überzieht die Wurzel, ähnlich wie Knochen. Hier sind die Haltefasern verankert.</td></tr>
+<tr><td><b>Zahnmark</b> (Pulpa)</td><td>innen im Zahn: Nerven, Blutgefäße, Bindegewebe. Tritt am <b>Foramen apicale</b> (Wurzelspitzenloch) ein und aus.</td></tr>
+</table>
+<h3>Zahnhalteapparat (Parodontium)</h3>
+<ul>
+<li><b>Zahnfleisch</b> (Gingiva)</li>
+<li><b>Wurzelhaut</b> (Desmodont): Fasern, die den Zahn federnd im Knochen aufhängen</li>
+<li><b>Wurzelzement</b></li>
+<li><b>Alveolarknochen</b> (Zahnfach)</li>
+</ul>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Das Wurzelzement gehört zum <b>Zahn</b> und gleichzeitig zum <b>Zahnhalteapparat</b>. Und: Schmelz hat keine Nerven. Wenn es weh tut, ist die Karies schon im Dentin.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>Von außen nach innen: „<b>S</b>chöne <b>D</b>amen <b>P</b>udern“: <b>S</b>chmelz, <b>D</b>entin, <b>P</b>ulpa. Zahnhalteapparat: „<b>G</b>ute <b>D</b>entisten <b>W</b>ollen <b>A</b>pplaus“: <b>G</b>ingiva, <b>D</b>esmodont, <b>W</b>urzelzement, <b>A</b>lveolarknochen.</div>`,
+ cards:[
+  ["Die 3 äußeren Teile des Zahnes?","Krone, Hals, Wurzel"],
+  ["Latein für Zahnkrone / Zahnhals / Zahnwurzel?","Corona / Cervix / Radix"],
+  ["Härteste Substanz des Körpers?","Zahnschmelz (Enamelum)"],
+  ["Warum ist Dentin schmerzempfindlich?","Es enthält Dentinkanälchen mit Fortsätzen der Odontoblasten"],
+  ["Was ist in der Pulpa?","Nerven, Blutgefäße, Bindegewebe"],
+  ["Wie heißt das Wurzelspitzenloch?","Foramen apicale"],
+  ["Die 4 Teile des Zahnhalteapparats?","Gingiva, Desmodont, Wurzelzement, Alveolarknochen"],
+  ["Was ist das Desmodont?","Die Wurzelhaut: Fasern, die den Zahn im Knochen aufhängen"]
+ ],
+ quiz:[
+  {q:"Welche Zahnhartsubstanz ist die härteste?",o:["Dentin","Wurzelzement","Zahnschmelz","Knochen"],a:2,w:"Schmelz besteht zu ca. 95 bis 97 % aus Hydroxylapatit."},
+  {q:"Wie heißt die Zahnwurzel auf Latein?",o:["Corona","Cervix","Radix","Apex"],a:2,w:"Corona = Krone, Cervix = Hals, Radix = Wurzel, Apex = Spitze."},
+  {q:"Was bildet die Hauptmasse des Zahnes?",o:["Schmelz","Dentin","Pulpa","Zement"],a:1,w:"Das Dentin (Zahnbein) ist der größte Teil des Zahnes."},
+  {q:"Was befindet sich NICHT in der Pulpa?",o:["Nerven","Blutgefäße","Hydroxylapatit-Kristalle","Bindegewebe"],a:2,w:"Hydroxylapatit ist der Hauptbestandteil des Schmelzes, nicht der Pulpa."},
+  {q:"Was gehört NICHT zum Zahnhalteapparat?",o:["Gingiva","Desmodont","Zahnschmelz","Alveolarknochen"],a:2,w:"Zahnhalteapparat: Gingiva, Desmodont, Wurzelzement, Alveolarknochen."},
+  {q:"Was hält den Zahn federnd im Knochen?",o:["Schmelz","Desmodont (Wurzelhaut)","Pulpa","Gingiva"],a:1,w:"Die Fasern des Desmodonts verbinden Wurzelzement und Knochen."},
+  {q:"Wo treten Nerven und Gefäße in den Zahn ein?",o:["Am Zahnhals","Am Foramen apicale","An der Krone","Am Schmelz"],a:1,w:"Das Foramen apicale ist das Loch an der Wurzelspitze."},
+  {q:"Warum tut eine Karies im Schmelz meist noch nicht weh?",o:["Schmelz hat keine Nerven","Schmelz ist weich","Schmelz wächst nach","Schmelz ist durchsichtig"],a:0,w:"Erst im Dentin mit seinen Kanälchen wird es schmerzempfindlich."}
+ ]
+},
+{
+ id:"lf2_gebiss", grp:"lf2", ico:"😁", title:"Gebiss & Zahnschema", sub:"FDI, Milchzähne, Lagebezeichnungen",
+ learn:`
+<h2>😁 Gebiss & Zahnschema</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Am Behandlungsstuhl sagt der Zahnarzt „36 mesial“ und du musst sofort wissen, wo das ist. Ohne Zahnschema kein Befund, keine Dokumentation, keine Abrechnung.</div>
+<h3>Milchgebiss und bleibendes Gebiss</h3>
+<table>
+<tr><th></th><th>Milchgebiss</th><th>Bleibendes Gebiss</th></tr>
+<tr><td>Anzahl</td><td><b>20</b> Zähne</td><td><b>32</b> Zähne</td></tr>
+<tr><td>Je Quadrant</td><td>2 Schneidezähne, 1 Eckzahn, 2 Milchmolaren</td><td>2 Schneidezähne, 1 Eckzahn, 2 Prämolaren, 3 Molaren</td></tr>
+<tr><td>Quadranten (FDI)</td><td>5, 6, 7, 8</td><td>1, 2, 3, 4</td></tr>
+</table>
+<ul>
+<li>Die ersten Milchzähne kommen mit ca. 6 Monaten.</li>
+<li>Der erste bleibende Molar kommt mit ca. 6 Jahren: „Sechsjahrmolar“. Er ersetzt keinen Milchzahn.</li>
+<li>Prämolaren gibt es im Milchgebiss nicht.</li>
+</ul>
+<h3>FDI-Zahnschema</h3>
+<ul>
+<li>Erste Ziffer = Quadrant, zweite Ziffer = Zahn (von der Mitte aus gezählt).</li>
+<li>Quadranten aus Sicht des <b>Patienten</b>: 1 oben rechts, 2 oben links, 3 unten links, 4 unten rechts.</li>
+<li>Beispiel: <b>36</b> = Unterkiefer links, erster Molar. <b>55</b> = Milchzahn oben rechts, zweiter Milchmolar.</li>
+</ul>
+<h3>Lage- und Richtungsbezeichnungen</h3>
+<table>
+<tr><th>Begriff</th><th>Bedeutung</th></tr>
+<tr><td>mesial / distal</td><td>zur Mitte des Zahnbogens hin / von der Mitte weg</td></tr>
+<tr><td>vestibulär</td><td>zum Mundvorhof (Lippe/Wange): labial (Lippe), bukkal (Wange)</td></tr>
+<tr><td>oral</td><td>zur Mundhöhle: lingual (Zunge, UK), palatinal (Gaumen, OK)</td></tr>
+<tr><td>okklusal / inzisal</td><td>Kaufläche (Seitenzähne) / Schneidekante (Frontzähne)</td></tr>
+<tr><td>approximal</td><td>Fläche zum Nachbarzahn</td></tr>
+<tr><td>apikal / koronal / zervikal</td><td>zur Wurzelspitze / zur Krone / zum Zahnhals</td></tr>
+</table>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Die Quadranten zählen aus Sicht des <b>Patienten</b>, nicht aus deiner Sicht. Was du rechts siehst, ist für den Patienten links! Und <b>palatinal</b> gibt es nur im Oberkiefer, <b>lingual</b> nur im Unterkiefer.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>Quadranten im Uhrzeigersinn, beim Patienten oben rechts starten: 1, 2, 3, 4. Milchzähne: einfach <b>+4</b> (1 wird 5, 2 wird 6 …).</div>`,
+ cards:[
+  ["Wie viele Zähne hat das Milchgebiss?","20"],
+  ["Wie viele Zähne hat das bleibende Gebiss?","32"],
+  ["Welche Zähne gibt es im Milchgebiss nicht?","Prämolaren"],
+  ["Was ist Zahn 36?","Unterkiefer links, erster Molar"],
+  ["Was ist Zahn 55?","Milchzahn oben rechts, zweiter Milchmolar"],
+  ["Was bedeutet mesial?","Zur Mitte des Zahnbogens hin"],
+  ["Was bedeutet palatinal?","Zum Gaumen hin (nur Oberkiefer)"],
+  ["Was ist der Sechsjahrmolar?","Erster bleibender Molar, kommt mit ca. 6 Jahren"]
+ ],
+ quiz:[
+  {q:"Wie viele Zähne hat ein vollständiges Milchgebiss?",o:["16","20","24","32"],a:1,w:"Je Quadrant 5 Zähne: 2 Schneidezähne, 1 Eckzahn, 2 Milchmolaren."},
+  {q:"Welcher Zahn ist 46?",o:["OK rechts, erster Molar","UK rechts, erster Molar","UK links, erster Molar","UK rechts, zweiter Prämolar"],a:1,w:"Quadrant 4 = Unterkiefer rechts, 6 = erster Molar."},
+  {q:"In welchem Quadranten liegt Zahn 74?",o:["Bleibend, UK links","Milchgebiss, UK links","Milchgebiss, OK rechts","Milchgebiss, UK rechts"],a:1,w:"7 = Milchgebiss Unterkiefer links (3 + 4). 74 = erster Milchmolar."},
+  {q:"Welche Fläche zeigt zur Zunge?",o:["palatinal","bukkal","lingual","labial"],a:2,w:"Lingual = zur Zunge (Unterkiefer). Palatinal = zum Gaumen (Oberkiefer)."},
+  {q:"Was bedeutet distal?",o:["Zur Mitte hin","Von der Mitte weg","Zur Wange hin","Zur Kaufläche hin"],a:1,w:"Distal = von der Mitte des Zahnbogens weg, nach hinten."},
+  {q:"Wie heißt die Kaufläche eines Seitenzahnes?",o:["inzisal","okklusal","approximal","zervikal"],a:1,w:"Okklusal bei Seitenzähnen, inzisal (Schneidekante) bei Frontzähnen."},
+  {q:"Welche Zahnart fehlt im Milchgebiss?",o:["Schneidezähne","Eckzähne","Prämolaren","Molaren"],a:2,w:"Prämolaren kommen erst im bleibenden Gebiss und ersetzen die Milchmolaren."},
+  {q:"Aus wessen Sicht werden die Quadranten bestimmt?",o:["Aus Sicht der ZFA","Aus Sicht des Zahnarztes","Aus Sicht des Patienten","Vom Röntgenbild"],a:2,w:"Quadrant 1 ist immer oben rechts beim Patienten."}
+ ]
+},
+{
+ id:"lf2_mund", grp:"lf2", ico:"👄", title:"Mundhöhle & Speichel", sub:"Aufbau, Speicheldrüsen, Aufgaben",
+ learn:`
+<h2>👄 Mundhöhle & Speichel</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Beim Absaugen, Abhalten und bei der Befundaufnahme arbeitest du direkt in der Mundhöhle. Und Speichel ist der wichtigste natürliche Schutz vor Karies.</div>
+<h3>Aufbau der Mundhöhle</h3>
+<ul>
+<li><b>Mundvorhof</b> (Vestibulum oris): zwischen Lippen/Wangen und Zähnen.</li>
+<li><b>Eigentliche Mundhöhle</b> (Cavum oris proprium): innerhalb der Zahnreihen.</li>
+<li>Dach: <b>harter Gaumen</b> vorne, <b>weicher Gaumen</b> hinten mit dem <b>Zäpfchen</b> (Uvula).</li>
+<li>Boden: <b>Mundboden</b> mit der <b>Zunge</b>.</li>
+</ul>
+<h3>Die 3 großen Speicheldrüsen (paarig)</h3>
+<table>
+<tr><th>Deutsch</th><th>Latein</th><th>Wo?</th></tr>
+<tr><td>Ohrspeicheldrüse</td><td>Glandula parotis</td><td>vor dem Ohr, größte Drüse. Mündet in der Wange gegenüber dem 2. oberen Molaren.</td></tr>
+<tr><td>Unterkieferspeicheldrüse</td><td>Glandula submandibularis</td><td>unter dem Unterkiefer</td></tr>
+<tr><td>Unterzungenspeicheldrüse</td><td>Glandula sublingualis</td><td>unter der Zunge</td></tr>
+</table>
+<h3>Aufgaben des Speichels</h3>
+<ul>
+<li><b>Spülen</b>: Speisereste und Bakterien wegspülen</li>
+<li><b>Puffern</b>: Säuren neutralisieren</li>
+<li><b>Remineralisieren</b>: Calcium und Phosphat zurück in den Schmelz</li>
+<li><b>Verdauen</b>: Enzym Amylase spaltet Stärke</li>
+<li><b>Gleitfähig machen</b>: Schlucken und Sprechen</li>
+</ul>
+<p>Menge: ca. 1 bis 1,5 Liter pro Tag. Wenig Speichel (z. B. durch Medikamente) = höheres Kariesrisiko.</p>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Die <b>größte</b> Speicheldrüse ist die Ohrspeicheldrüse (Parotis). Im Ruhezustand kommt aber der meiste Speichel aus der Unterkieferdrüse.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>Speicheldrüsen von oben nach unten: <b>Ohr</b>, <b>Kiefer</b>, <b>Zunge</b>. Speichel-Aufgaben: „<b>Sp</b>eichel <b>p</b>utzt <b>r</b>ichtig <b>v</b>iel <b>g</b>ut“: Spülen, Puffern, Remineralisieren, Verdauen, Gleiten.</div>`,
+ cards:[
+  ["Was ist der Mundvorhof?","Raum zwischen Lippen/Wangen und Zähnen (Vestibulum oris)"],
+  ["Die 3 großen Speicheldrüsen?","Ohrspeicheldrüse, Unterkieferspeicheldrüse, Unterzungenspeicheldrüse"],
+  ["Größte Speicheldrüse?","Ohrspeicheldrüse (Glandula parotis)"],
+  ["Wo mündet die Ohrspeicheldrüse?","In der Wange gegenüber dem 2. oberen Molaren"],
+  ["Welches Enzym im Speichel spaltet Stärke?","Amylase"],
+  ["Wie viel Speichel pro Tag?","Ca. 1 bis 1,5 Liter"],
+  ["Wie schützt Speichel vor Karies?","Spülen, Säuren puffern, Remineralisieren"]
+ ],
+ quiz:[
+  {q:"Wie heißt die größte Speicheldrüse?",o:["Glandula sublingualis","Glandula submandibularis","Glandula parotis","Glandula thyroidea"],a:2,w:"Die Ohrspeicheldrüse (Parotis) liegt vor dem Ohr."},
+  {q:"Was ist der Mundvorhof?",o:["Der Raum hinter den Zähnen","Der Raum zwischen Lippen/Wangen und Zähnen","Der Gaumen","Der Rachen"],a:1,w:"Vestibulum oris. Innerhalb der Zahnreihen liegt die eigentliche Mundhöhle."},
+  {q:"Welches Enzym im Speichel beginnt die Verdauung von Stärke?",o:["Pepsin","Amylase","Lipase","Insulin"],a:1,w:"Amylase spaltet Stärke schon im Mund."},
+  {q:"Welche Aufgabe hat der Speichel NICHT?",o:["Säuren puffern","Remineralisieren","Zahnschmelz neu bilden","Spülen"],a:2,w:"Schmelz wächst nicht nach. Speichel kann nur Mineralien zurückgeben (Remineralisation)."},
+  {q:"Wo liegt das Zäpfchen (Uvula)?",o:["Am harten Gaumen","Am weichen Gaumen","Am Mundboden","An der Zungenspitze"],a:1,w:"Am hinteren Ende des weichen Gaumens."},
+  {q:"Ein Patient hat durch Medikamente einen trockenen Mund. Was gilt?",o:["Kariesrisiko sinkt","Kariesrisiko steigt","Keine Auswirkung","Zähne werden härter"],a:1,w:"Weniger Speichel = weniger Spülen, Puffern, Remineralisieren."}
+ ]
+},
+{
+ id:"lf2_anam", grp:"lf2", ico:"📋", title:"Patientenaufnahme & Anamnese", sub:"eGK, Anamnese, Datenschutz",
+ learn:`
+<h2>📋 Patientenaufnahme & Anamnese</h2>
+<div class="box why"><b class="lbl">Warum das lernen?</b>Der erste Kontakt entscheidet: Fehlt eine wichtige Angabe in der Anamnese (z. B. Blutverdünner), kann es bei der Behandlung gefährlich werden.</div>
+<h3>Aufnahme am Empfang</h3>
+<ul>
+<li>Freundlich begrüßen, mit Namen ansprechen, <b>Diskretion</b> am Tresen.</li>
+<li>Kassenpatient: <b>eGK</b> mindestens 1× pro Quartal einlesen.</li>
+<li>Privatpatient: bekommt die Rechnung selbst, keine Karte nötig.</li>
+</ul>
+<h3>Anamnese</h3>
+<table>
+<tr><th>Allgemeine Anamnese</th><th>Spezielle (zahnärztliche) Anamnese</th></tr>
+<tr><td>Vorerkrankungen (Herz, Diabetes, Epilepsie, Infektionen), Allergien, Medikamente, Schwangerschaft</td><td>aktuelle Beschwerden, frühere Zahnbehandlungen</td></tr>
+</table>
+<ul>
+<li><b>Eigenanamnese</b>: der Patient erzählt selbst. <b>Fremdanamnese</b>: Angehörige oder Betreuer erzählen.</li>
+<li>Besonders wichtig: <b>Blutverdünner</b> (Nachblutung), <b>Bisphosphonate</b> (Kiefernekrose), <b>Herzklappen</b>-Patienten (Endokarditis-Risiko), <b>Allergien</b> (z. B. Latex, Anästhetikum).</li>
+<li>Anamnese regelmäßig aktualisieren.</li>
+</ul>
+<h3>Datenschutz und Aufbewahrung</h3>
+<ul>
+<li>Gesundheitsdaten sind nach der DSGVO besonders geschützt.</li>
+<li>Patientenakte: <b>10 Jahre</b> nach Abschluss der Behandlung aufbewahren.</li>
+</ul>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>„Schmerzen an Zahn 36“ gehört zur <b>speziellen</b> Anamnese, nicht zur allgemeinen. Allgemein = der ganze Körper.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>Die 4 großen B der Anamnese: <b>B</b>lutverdünner, <b>B</b>isphosphonate, <b>B</b>luthochdruck/Herz, <b>B</b>ekannte Allergien.</div>`,
+ cards:[
+  ["Was gehört zur allgemeinen Anamnese?","Vorerkrankungen, Allergien, Medikamente, Schwangerschaft"],
+  ["Was gehört zur speziellen Anamnese?","Aktuelle Zahnbeschwerden, frühere Zahnbehandlungen"],
+  ["Was ist Fremdanamnese?","Angehörige oder Betreuer geben Auskunft"],
+  ["Warum nach Blutverdünnern fragen?","Erhöhtes Nachblutungsrisiko"],
+  ["Risiko bei Bisphosphonaten?","Kiefernekrose (z. B. nach Extraktion)"],
+  ["Wie lange wird die Patientenakte aufbewahrt?","10 Jahre nach Abschluss der Behandlung"]
+ ],
+ quiz:[
+  {q:"Was gehört zur allgemeinen Anamnese?",o:["Schmerzen an Zahn 26","Letzte Füllung vor 2 Jahren","Allergie gegen Penicillin","Wunschtermin"],a:2,w:"Allgemein = Gesundheit des ganzen Körpers."},
+  {q:"Warum fragst du gezielt nach Blutverdünnern?",o:["Wegen Allergien","Wegen erhöhtem Nachblutungsrisiko","Wegen der Abrechnung","Wegen des Termins"],a:1,w:"Blutverdünner hemmen die Gerinnung: Gefahr bei Extraktion oder Spritze."},
+  {q:"Eine Mutter erzählt für ihr Kind die Vorerkrankungen. Wie heißt das?",o:["Eigenanamnese","Fremdanamnese","Befund","Diagnose"],a:1,w:"Fremdanamnese = andere Personen geben Auskunft."},
+  {q:"Welches Risiko besteht bei Bisphosphonaten?",o:["Karies","Kiefernekrose","Zahnfleischbluten","Mundtrockenheit"],a:1,w:"Besonders nach chirurgischen Eingriffen wie Extraktionen."},
+  {q:"Wie lange wird die Patientenakte mindestens aufbewahrt?",o:["2 Jahre","5 Jahre","10 Jahre","30 Jahre"],a:2,w:"§ 630f BGB: 10 Jahre nach Abschluss der Behandlung."},
+  {q:"Wie oft muss die eGK eines Kassenpatienten eingelesen werden?",o:["Bei jedem Besuch","Mindestens 1× pro Quartal","1× pro Jahr","Nur beim ersten Besuch"],a:1,w:"Einmal pro Quartal beim ersten Besuch."}
+ ]
+},
+{
  id:"abr_grund", grp:"abr", ico:"🧾", title:"Abrechnung: Wer zahlt was?", sub:"BEMA, GOZ, GOÄ, KZV",
  learn:`
 <h2>🧾 Abrechnung: Wer zahlt was?</h2>
@@ -792,6 +1186,8 @@ const TOPICS = [
 }
 ];
 
+const GRPN={"":"⚖️ Wirtschaft & Recht",lf1:"🏥 Lernfeld 1: Beruf & Gesundheitswesen",lf2:"🦷 Lernfeld 2: Zähne & Patienten",abr:"🧾 Abrechnung (GOZ & BEMA)"};
+
 /* Fälle zur Geschäftsfähigkeit */
 const CASES = [
  {t:"Mia (6) kauft am Kiosk mit ihrem Taschengeld Sticker für 2 €.",a:2,w:"Mia ist unter 7 und damit geschäftsunfähig. Der Taschengeldparagraph hilft ihr nicht, er gilt erst ab 7. Der Vertrag ist nichtig."},
@@ -867,7 +1263,7 @@ function viewLernen(){
  const known=Object.values(S.known).filter(Boolean).length;
  const allCards=TOPICS.reduce((s,t)=>s+t.cards.length,0);
  app.innerHTML=`<div class="fade">
- <header class="top"><div><span class="pill">ZFA · Wirtschaft & Abrechnung</span><h1 style="margin-top:8px">Hey Lina! 👋</h1><div class="sub">Alle Prüfungsthemen, Schritt für Schritt.</div><div style="margin-top:6px">${FX.dayPill()}</div></div>${FX.themeBtn()}</header>
+ <header class="top"><div><span class="pill">ZFA · Lernen</span><h1 style="margin-top:8px">Hey Lina! 👋</h1><div class="sub">Alle Prüfungsthemen, Schritt für Schritt.</div><div style="margin-top:6px">${FX.dayPill()}</div></div>${FX.themeBtn()}</header>
  <div class="stats">
   <div class="stat"><b>${total}%</b><span>Fortschritt</span></div>
   <div class="stat"><b>${known}/${allCards}</b><span>Karten gewusst</span></div>
@@ -877,7 +1273,7 @@ function viewLernen(){
  <a href="kariestherapie.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">🦷</span><span style="flex:1"><b>Karies- & Füllungstherapie</b><br><span class="muted" style="font-size:.9rem">LF 4 + 5: Karies, Füllung, Endo, BEMA/GOZ · 61 Fragen</span></span><span class="arrow">›</span></a>
  <a href="abrechnung.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">🧾</span><span style="flex:1"><b>Abrechnung</b><br><span class="muted" style="font-size:.9rem">Endo-Klassenarbeit, BEMA, GOZ, Chirurgie, Prophylaxe, Zahnersatz · 102 Fragen + Endo-Fälle</span></span><span class="arrow">›</span></a>
  <a href="pruefung.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">📝</span><span style="flex:1"><b>Prüfung üben</b><br><span class="muted" style="font-size:.9rem">Prüfungsfälle im Kammer-Stil + Abrechnung BEMA/GOZ</span></span><span class="arrow">›</span></a>
- ${TOPICS.map((t,i)=>{const p=topicProgress(t);const hd=(i===0||TOPICS[i-1].grp!==t.grp)?`<h3 style="margin:22px 0 10px">${t.grp==="abr"?"🧾 Abrechnung (GOZ & BEMA)":"⚖️ Wirtschaft & Recht"}</h3>`:"";return hd+`<div class="card"><button class="topic" data-t="${t.id}">
+ ${TOPICS.map((t,i)=>{const p=topicProgress(t);const hd=(i===0||TOPICS[i-1].grp!==t.grp)?`<h3 style="margin:22px 0 10px">${GRPN[t.grp||""]}</h3>`:"";return hd+`<div class="card"><button class="topic" data-t="${t.id}">
   <span class="ico">${t.ico}</span><span style="flex:1"><span class="t">${t.title}</span><br><span class="s">${t.sub}</span><div class="bar"><i style="width:${p}%"></i></div></span><span class="arrow">›</span></button></div>`}).join("")}
  <p class="muted" style="font-size:.85rem;text-align:center">Tipp: Erst lesen, dann Karten, dann Quiz. Dein Fortschritt bleibt auf diesem Gerät gespeichert.</p>
  </div>`;
@@ -928,8 +1324,8 @@ function drawCard(){
 let Q=null;
 function startQuiz(filter){
  S.quizFilter=filter;
- let qs=[];TOPICS.forEach(t=>{if(filter==="alle"||filter===t.id||(filter==="abr"&&t.grp==="abr"))t.quiz.forEach(q=>qs.push({...q,tid:t.id,ico:t.ico,topic:t.title}))});
- qs=shuffle(qs);if(filter==="alle"||filter==="abr")qs=qs.slice(0,15);
+ let qs=[];TOPICS.forEach(t=>{if(filter==="alle"||filter===t.id||(t.grp&&filter===t.grp))t.quiz.forEach(q=>qs.push({...q,tid:t.id,ico:t.ico,topic:t.title}))});
+ qs=shuffle(qs);if(filter==="alle"||GRPN[filter])qs=qs.slice(0,15);
  FX.reset();Q={qs,i:0,score:0,answered:false,wrong:[]};
  render();scrollTo(0,0);
 }
@@ -937,14 +1333,14 @@ function viewQuiz(){
  if(!Q){
   app.innerHTML=`<div class="fade"><h2>❓ Quiz</h2><p class="muted">Wähle ein Thema oder mach den gemischten Prüfungsmodus (15 zufällige Fragen).</p>
   <div class="card"><button class="topic" data-q="alle"><span class="ico" style="background:var(--gold-soft)">🎯</span><span style="flex:1"><span class="t">Prüfungsmodus</span><br><span class="s">15 gemischte Fragen aus allen Themen</span></span><span class="arrow">›</span></button></div>
-  <div class="card"><button class="topic" data-q="abr"><span class="ico" style="background:var(--teal-soft)">🧾</span><span style="flex:1"><span class="t">Klassenarbeit Abrechnung</span><br><span class="s">15 gemischte Fragen aus GOZ & BEMA</span></span><span class="arrow">›</span></button></div>
+  ${[["lf1","🏥","Lernfeld 1 gemischt"],["lf2","🦷","Lernfeld 2 gemischt"],["abr","🧾","Klassenarbeit Abrechnung"]].map(([g,i,n])=>`<div class="card"><button class="topic" data-q="${g}"><span class="ico" style="background:var(--teal-soft)">${i}</span><span style="flex:1"><span class="t">${n}</span><br><span class="s">15 gemischte Fragen aus ${GRPN[g].replace(/^\S+ /,"")}</span></span><span class="arrow">›</span></button></div>`).join("")}
   ${TOPICS.map(t=>`<div class="card"><button class="topic" data-q="${t.id}"><span class="ico">${t.ico}</span><span style="flex:1"><span class="t">${t.title}</span><br><span class="s">${t.quiz.length} Fragen${S.best[t.id]!=null?` · Bestwert ${S.best[t.id]}/${t.quiz.length}`:""}</span></span><span class="arrow">›</span></button></div>`).join("")}</div>`;
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.q));
   return;
  }
  if(Q.i>=Q.qs.length){
   const n=Q.qs.length,p=Math.round(Q.score/n*100);
-  if(S.quizFilter!=="alle"&&S.quizFilter!=="abr"){S.best[S.quizFilter]=Math.max(S.best[S.quizFilter]||0,Q.score);save()}
+  if(S.quizFilter!=="alle"&&!GRPN[S.quizFilter]){S.best[S.quizFilter]=Math.max(S.best[S.quizFilter]||0,Q.score);save()}
   const msg=p>=90?"Hervorragend! Das sitzt. 🌟":p>=70?"Gut gemacht! Fast alles drin. 💪":p>=50?"Solide Basis. Schau dir die Fehler nochmal an. 📖":"Lies das Thema nochmal in Ruhe, dann klappt's. 🙂";
   app.innerHTML=`<div class="fade"><div class="card" style="text-align:center"><h2>Ergebnis</h2>${FX.emoji(p)}<div class="big">${Q.score}/${n}</div><p>${msg}</p></div>
   ${Q.wrong.length?`<h3>Das solltest du wiederholen:</h3>${Q.wrong.map(w=>`<div class="card"><b>${w.q}</b><div class="explain ok" style="margin-top:8px">✓ ${w.o[w.a]}<br><span class="muted">${w.w}</span></div></div>`).join("")}`:""}

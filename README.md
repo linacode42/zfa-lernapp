@@ -2,7 +2,7 @@
 
 Lern-App für die ZFA-Ausbildung. Fünf Teile:
 
-- `index.html`: Prüfungsthemen **Wirtschaft** und **Abrechnung (GOZ & BEMA, 1. und 2. Ausbildungsjahr)** mit Klassenarbeits-Modus
+- `index.html`: Lernthemen **Lernfeld 1** (Ausbildung, Gesundheitswesen, Sozialversicherung, Beruf), **Lernfeld 2** (Zahnaufbau, Gebiss & Zahnschema, Mundhöhle & Speichel, Anamnese), **Wirtschaft** und **Abrechnung (GOZ & BEMA, 1. und 2. Ausbildungsjahr)** mit Klassenarbeits-Modus
 - `patienten.html`: Quiz **Patienten betreuen** (LF 2 Patienten empfangen, LF 3 Praxishygiene, Abrechnungsgrundlagen BEMA/GOZ), 49 Fragen
 - `kariestherapie.html`: Quiz **Karies- & Füllungstherapie** (LF 4 Kariestherapie, LF 5 Endodontie, inkl. BEMA/GOZ), 61 Fragen
 - `abrechnung.html`: Quiz **Abrechnung** (Klassenarbeit Endo nach BEMA, Grundlagen, Füllungen/Röntgen/Endo, Chirurgie & Prophylaxe, Zahnersatz & Festzuschüsse, Mehr Nummern & typische Fehler), 102 Fragen, dazu 10 Endo-Fälle zum Selbst-Abrechnen (`CASES`)
