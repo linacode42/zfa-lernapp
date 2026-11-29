@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("zfaLF_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>ZFA Quiz: Abrechnung</title>
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#14201e;--mut:#5d6b69;--line:#dfe7e5;--ok:#15803d;--okb:#e8f6ed;--bad:#c2410c;--badb:#fdeee6;--acc:#0f766e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+h1{font-size:26px;margin:6px 0 2px;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{border:0;background:var(--card);width:40px;height:40px;border-radius:12px;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer;color:var(--ink)}
+.top .t{font-weight:700;font-size:16px;flex:1;line-height:1.2}
+.top .t small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--mut)}
+.lf{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:6px solid var(--c)}
+.lf .tag{font-size:12px;font-weight:700;color:var(--c);letter-spacing:.04em}
+.lf h3{margin:2px 0 8px;font-size:17px;line-height:1.25}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--c);border-radius:6px;transition:width .3s}
+.meta{font-size:12px;color:var(--mut)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1;min-width:90px;border:0;border-radius:12px;padding:11px 10px;font-weight:650;font-size:14px;cursor:pointer;background:var(--bg);color:var(--ink)}
+.btn.p{background:var(--c,var(--acc));color:#fff}
+.wide{display:block;width:100%;padding:15px;font-size:16px;border-radius:14px;margin-top:10px}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.tile{background:var(--card);border:0;border-radius:16px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06);color:var(--ink);font:inherit}
+.tile b{display:block;font-size:15px}
+.tile span{font-size:12px;color:var(--mut)}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.prog .bar{flex:1;margin:0;height:8px}
+.prog span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border-radius:20px;padding:20px 18px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:14px}
+.qcard .lbl{font-size:12px;font-weight:700;color:var(--c);letter-spacing:.04em;margin-bottom:6px}
+.qcard h2{font-size:19px;line-height:1.35;margin:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .08s}
+.opt:active{transform:scale(.985)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badb)}.opt.bad .l{background:var(--bad);color:#fff}
+.opt.dim{opacity:.5}
+.fb{border-radius:14px;padding:13px 15px;margin:4px 0 6px;font-size:15px}
+.fb.ok{background:var(--okb);color:#0f5132}.fb.bad{background:var(--badb);color:#7a2a07}
+.fb b{display:block;margin-bottom:3px}
+.wis{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.wis h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.wis ul{margin:0;padding-left:18px}.wis li{margin:4px 0;font-size:15px}
+.res{text-align:center;padding:26px 10px 8px}
+.ring{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:30px;font-weight:800}
+.res h2{margin:4px 0}
+.list{text-align:left;margin-top:16px}
+.wr{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.wr b{color:var(--ok)}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+.reset{background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;margin:18px auto 0;display:block;cursor:pointer}
+.confirm{background:var(--badb);border-radius:14px;padding:12px;margin-top:10px;font-size:14px;text-align:center}
+:root[data-theme=dark]{--bg:#0f1514;--card:#19211f;--ink:#e8efed;--mut:#9aa8a5;--line:#2b3633;--okb:#12301f;--badb:#3a1d10;--fx-bub:#22302d;--fx-tx:26px;--fx-ico:"🌙";--fx-tbg:#2b3a55;color-scheme:dark}:root[data-theme=dark] .fx-pill{background:#3a2414;color:#fdba74}:root[data-theme=dark] .fb.ok{color:#a7e3bd}:root[data-theme=dark] .fb.bad{color:#f7c2a6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1514;--card:#19211f;--ink:#e8efed;--mut:#9aa8a5;--line:#2b3633;--okb:#12301f;--badb:#3a1d10;--fx-bub:#22302d;--fx-tx:26px;--fx-ico:"🌙";--fx-tbg:#2b3a55;color-scheme:dark}:root:not([data-theme=light]) .fx-pill{background:#3a2414;color:#fdba74}:root:not([data-theme=light]) .fb.ok{color:#a7e3bd}:root:not([data-theme=light]) .fb.bad{color:#f7c2a6}}
+/* ---- FX: leichte Belohnungs-Animationen (nur transform/opacity) + Hell/Dunkel-Schalter ---- */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+:root{color-scheme:light;--fx-bub:#fff;--fx-tx:0px;--fx-ico:"☀️";--fx-tbg:#dbe7f3}
+@keyframes fxPop{0%{transform:scale(1)}35%{transform:scale(1.05)}65%{transform:scale(.99)}100%{transform:scale(1)}}
+@keyframes fxShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px) rotate(-.6deg)}35%{transform:translateX(7px) rotate(.5deg)}55%{transform:translateX(-5px)}75%{transform:translateX(3px)}}
+@keyframes fxUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fxFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}16%{opacity:1;transform:translate(-50%,-8px) scale(1.1)}26%{transform:translate(-50%,-10px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-64px) scale(.96)}}
+@keyframes fxBump{0%,100%{transform:scale(1)}50%{transform:scale(1.25) rotate(-4deg)}}
+@keyframes fxRing{from{--p:0}}
+@keyframes fxGlow{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.07,1.25)}}
+@keyframes fxToast{0%{opacity:0;transform:translate(-50%,-36px) scale(.7)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-24px) scale(.95)}}
+@keyframes fxFlick{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.12)}}
+@keyframes fxBounce{0%{opacity:0;transform:translateY(24px) scale(.3)}60%{opacity:1;transform:translateY(-6px) scale(1.15)}80%{transform:translateY(2px) scale(.97)}100%{transform:none}}
+.fx-pop{animation:fxPop .42s cubic-bezier(.3,.7,.4,1.3)}
+.fx-shake{animation:fxShake .45s ease}
+.fx-glow{position:relative}
+.fx-glow:after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid #22c55e;pointer-events:none;animation:fxGlow .6s ease-out forwards}
+.fx-float{position:fixed;left:50%;top:0;z-index:50;pointer-events:none;font-weight:800;font-size:20px;color:#15803d;background:var(--fx-bub);padding:5px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.14);white-space:nowrap;animation:fxFloat 1.15s ease-out forwards}
+.fx-float.no{color:#c2410c;font-size:17px}
+.fx-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);z-index:70;pointer-events:none;background:linear-gradient(135deg,#f59e0b,#e2614b);color:#fff;font-weight:800;font-size:17px;padding:11px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(226,97,75,.35);white-space:nowrap;animation:fxToast 2.2s cubic-bezier(.2,.9,.3,1.2) forwards}
+.fx-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#fff1e6;color:#c2410c;font-weight:700;font-size:13px;vertical-align:middle}
+.fx-pill.bump{animation:fxBump .45s ease}
+.fx-pill .fl{display:inline-block;transform-origin:50% 85%;animation:fxFlick 1.7s ease-in-out infinite}
+.fx-conf{position:fixed;top:0;left:0;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:60;will-change:transform,opacity}
+.fx-conf.c{width:9px;height:9px;border-radius:50%}.fx-conf.r{width:4px;height:16px}
+.fx-conf.e{width:auto;height:auto;background:none!important;font-size:20px;line-height:1}
+.fx-emoji{display:inline-block;font-size:56px;line-height:1;margin-bottom:6px;animation:fxBounce .75s cubic-bezier(.2,.9,.3,1.3) both}
+.fx-in{animation:fxUp .28s ease both}
+.opt{animation:fxUp .34s cubic-bezier(.2,.8,.3,1.15) backwards}
+.opt:nth-child(2){animation-delay:.04s}.opt:nth-child(3){animation-delay:.08s}.opt:nth-child(4){animation-delay:.12s}.opt:nth-child(5){animation-delay:.16s}.opt:nth-child(6){animation-delay:.2s}
+.fx-theme{flex:none;position:relative;width:58px;height:32px;border-radius:999px;border:0;background:var(--fx-tbg);cursor:pointer;padding:0;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.fx-theme .k{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.25);transform:translateX(var(--fx-tx));transition:transform .28s cubic-bezier(.3,.7,.4,1.3)}
+.fx-theme .k:before{content:var(--fx-ico)}
+button{transition:transform .12s ease}
+button:active:not(:disabled){transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.fb{animation:fxUp .3s ease both}
+.ring{animation:fxRing 1s cubic-bezier(.3,.7,.4,1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---------- FX: kleine Belohnungen fürs Gehirn (leicht, ohne Bibliothek) + Hell/Dunkel
+const FX=(()=>{
+ const R=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+ const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const LOB=["Super! 🎉","Stark! 💪","Genau! ✨","Klasse! 🌟","Weiter so! 🚀","Richtig gut! 😍","Yes! 🙌","Volltreffer! 🎯","Wow! 🤩","Sitzt! 🦷"];
+ const FAST=["Knapp daneben 💪","Nicht schlimm 🙂","Gleich hast du's 🌱","Lies die Erklärung 🧠","Daraus lernst du ✨"];
+ const MILE={5:"🔥 5er-Serie! Du bist on fire!",10:"⚡ 10 in Folge! Unaufhaltsam!",15:"🏆 15 in Folge! Prüfungsreif!",20:"👑 20 in Folge! Legendär!",30:"🚀 30 in Folge! Wahnsinn!"};
+ const COLS=["#0f766e","#f59e0b","#e2614b","#6d28d9","#22c55e","#3b82f6","#ec4899"],EMO=["🎉","⭐","✨","🦷","💚","🌟"];
+ const rnd=a=>a[Math.random()*a.length|0];
+ const re=(el,c)=>{if(!el||calm)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+ const add=(cls,txt)=>{const d=document.createElement(cls==="fx-conf e"?"span":"i");d.className=cls;if(txt)d.textContent=txt;document.body.appendChild(d);return d};
+ function bubble(txt,el,no){if(calm)return;const r=el?el.getBoundingClientRect():{top:innerHeight/2};const d=add("fx-float"+(no?" no":""),txt);d.style.top=Math.min(innerHeight-60,Math.max(24,r.top-14))+"px";setTimeout(()=>d.remove(),1200)}
+ function sparks(el,n){if(calm||!el||!el.animate)return;const r=el.getBoundingClientRect(),x=r.left+r.width*.82,y=r.top+r.height/2;
+  for(let i=0;i<n;i++){const d=add("fx-conf e",rnd(["✨","⭐","💚","🌟"]));const a=-Math.PI/2+(Math.random()-.5)*2.2,v=40+Math.random()*50;
+   d.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v}px) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(${x+Math.cos(a)*v*1.3}px,${y+Math.sin(a)*v*1.3+12}px) scale(.6)`,opacity:0}],{duration:650+Math.random()*250,easing:"ease-out"}).onfinish=()=>d.remove()}}
+ function toast(txt){if(calm)return;const d=add("fx-toast",txt);setTimeout(()=>d.remove(),2300)}
+ // Konfetti: "burst" aus der Mitte oder "cannons" aus beiden unteren Ecken
+ function confetti(n,mode){if(calm||!document.body.animate)return;const W=innerWidth,H=innerHeight;
+  for(let i=0;i<n;i++){const k=i%7,d=k===6?add("fx-conf e",rnd(EMO)):add("fx-conf"+(k===1||k===4?" c":k===2?" r":""));if(k!==6)d.style.background=COLS[i%COLS.length];
+   let x,y,dx,dy;if(mode==="cannons"){const l=i%2===0;x=l?-10:W+10;y=H*.92;dx=(l?1:-1)*(W*.25+Math.random()*W*.45);dy=-(H*.45+Math.random()*H*.35)}
+   else{x=W/2;y=H*.32;const a=Math.random()*Math.PI*2,v=80+Math.random()*190;dx=Math.cos(a)*v;dy=Math.sin(a)*v*.6-150}
+   const r=Math.random()*900-450,f=Math.random()*360;
+   d.animate([{transform:`translate(${x}px,${y}px) rotate(0deg) rotateY(0deg)`,opacity:1},{transform:`translate(${x+dx*.75}px,${y+dy}px) rotate(${r*.5}deg) rotateY(${f}deg)`,opacity:1,offset:.4},{transform:`translate(${x+dx}px,${y+dy+H*.85}px) rotate(${r}deg) rotateY(${f*3}deg)`,opacity:0}],{duration:1500+Math.random()*900,delay:Math.random()*120,easing:"cubic-bezier(.2,.65,.45,1)"}).onfinish=()=>d.remove()}}
+ let streak=0;
+ // Lerntage in Folge (gemeinsam für alle Seiten)
+ const DK="zfaLF_tage",dstr=t=>new Date(t).toISOString().slice(0,10),today=()=>dstr(Date.now()),yest=()=>dstr(Date.now()-864e5);
+ const getD=()=>{try{return JSON.parse(localStorage.getItem(DK))||{n:0,last:""}}catch(e){return{n:0,last:""}}};
+ function day(){const d=getD(),t=today();if(d.last===t)return;d.n=d.last===yest()?d.n+1:1;d.last=t;try{localStorage.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function dayPill(){const d=getD(),n=(d.last===today()||d.last===yest())?d.n:0;return n?`<span class="fx-pill" title="Lerntage in Folge"><span class="fl">🔥</span> ${n} ${n===1?"Tag":"Tage"} in Folge</span>`:`<span class="fx-pill"><span class="fl">🔥</span> Heute starten!</span>`}
+ // Hell/Dunkel: Standard = Einstellung des Handys/Browsers, Schalter überschreibt das
+ function toggle(btn){const dark=R.dataset.theme?R.dataset.theme==="dark":mq.matches,t=dark?"light":"dark";R.dataset.theme=t;try{localStorage.setItem("zfaLF_theme",t)}catch(e){}re(btn,"fx-pop");buzz(8)}
+ return{
+  ok(el){streak++;day();re(el,"fx-pop");re(el,"fx-glow");sparks(el,4);const m=MILE[streak];
+   if(m){toast(m);confetti(42,"burst");buzz([15,40,15])}else{bubble(streak>=3?"🔥 "+streak+" in Folge!":rnd(LOB),el);buzz(12)}},
+  bad(el){streak=0;day();re(el,"fx-shake");bubble(rnd(FAST),el,1);buzz([25,40,25])},
+  part(el){streak=0;day();if(el)bubble("Teilweise richtig 👍",el,1)},
+  reset(){streak=0},
+  get streak(){return streak},
+  pill(){return streak>=2?`<span class="fx-pill bump">🔥 ${streak}</span>`:""},
+  dayPill,confetti,toast,toggle,
+  themeBtn(){return `<button class="fx-theme" onclick="FX.toggle(this)" aria-label="Hell oder dunkel umschalten" title="Hell / Dunkel"><span class="k"></span></button>`},
+  emoji(p){return `<div class="fx-emoji">${p===100?"🏆":p>=80?"🌟":p>=50?"💪":"🌱"}</div>`},
+  win(p){document.querySelectorAll(".fx-float").forEach(e=>e.remove());if(p===100){toast("👑 Perfekt! Alles richtig!");confetti(70,"cannons");setTimeout(()=>confetti(36,"burst"),400)}else if(p>=80)confetti(64,"cannons");else if(p>=50)confetti(32,"burst")},
+  count(el,to,suf){if(!el)return;if(calm){el.textContent=to+suf;return}const t0=performance.now(),D=900;const st=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)},
+  bar(el,from,to){if(!el||calm)return;el.style.width=from+"%";requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.width=to+"%"}))}
+ }})();
+const DATA = [{"key": "gr", "nr": "1", "tag": "GRUNDLAGEN", "titel": "Abrechnung: Grundlagen", "kompakt": [["Wer rechnet wie ab?", ["<b>Kassenpatient (GKV):</b> Abrechnung über die <b>KZV</b> nach <b>BEMA</b> (Bewertungsmaßstab für zahnärztliche Leistungen).", "Kassenleistungen müssen <b>ausreichend, zweckmäßig und wirtschaftlich</b> sein.", "<b>Privatpatient:</b> Rechnung direkt an den Patienten nach <b>GOZ</b> (Gebührenordnung für Zahnärzte). Er reicht sie bei seiner PKV ein.", "Ärztliche Leistungen wie <b>Röntgen</b> oder Beratung stehen beim Privatpatienten in der <b>GOÄ</b>."]], ["So wird gerechnet", ["BEMA: Punktzahl × Punktwert. Den Punktwert verhandeln KZV und Krankenkassen.", "GOZ: Punktzahl × Punktwert (<b>5,62421 Cent</b>) × <b>Steigerungsfaktor</b>.", "Faktor 1,0 bis 3,5. <b>2,3</b> = Regelhöchstsatz. Über 2,3: schriftliche, verständliche Begründung auf der Rechnung.", "Über 3,5: <b>abweichende Vereinbarung</b> (§ 2 GOZ), schriftlich und VOR der Behandlung.", "Technische GOÄ-Leistungen (z. B. Röntgen): Regelhöchstsatz 1,8, Höchstsatz 2,5."]], ["Vereinbarungen mit Kassenpatienten", ["Aufwändigere Füllung gewünscht: <b>Mehrkostenvereinbarung</b> (§ 28 Abs. 2 SGB V). Kasse zahlt die vergleichbare Kassenfüllung, Patient den Rest nach GOZ.", "Reine Privatleistung gewünscht (z. B. Bleaching): schriftliche <b>Privatvereinbarung</b>.", "Immer: <b>schriftlich</b> und <b>vor</b> der Behandlung."]], ["Sonderfälle", ["Leistung steht nicht in der GOZ: <b>Analogberechnung</b> (§ 6 Abs. 1 GOZ) nach einer gleichwertigen Leistung.", "Arbeitsunfall: Abrechnung mit der <b>Berufsgenossenschaft</b>, nicht mit der Krankenkasse."]]], "fragen": [["Wofür steht BEMA?", "Bewertungsmaßstab für zahnärztliche Leistungen", ["Bundeseinheitliche Medizinabrechnung", "Behandlungsmaßnahmen-Katalog", "Berufsordnung für Medizinberufe"], "Der BEMA ist die Liste der Kassenleistungen mit ihren Punktzahlen."], ["Wofür steht GOZ?", "Gebührenordnung für Zahnärzte", ["Gesetz zur Ordnung der Zahnheilkunde", "Gesamtordnung Zahnersatz", "Gebührenordnung für Zahntechniker"], "Die GOZ gilt für Privatpatienten und für Privatleistungen bei Kassenpatienten."], ["Nach welcher Gebührenordnung wird die Füllung eines Privatpatienten berechnet?", "GOZ", ["BEMA", "GOÄ", "SGB V"], "Zahnärztliche Leistung beim Privatpatienten = GOZ. BEMA gilt für Kassenpatienten, GOÄ für ärztliche Leistungen wie Röntgen."], ["Nach welcher Gebührenordnung wird eine Röntgenaufnahme beim Privatpatienten berechnet?", "GOÄ", ["GOZ", "BEMA", "BMV-Z"], "Röntgen ist eine ärztliche Leistung und steht in der GOÄ (z. B. 5000)."], ["An wen rechnet die Praxis Kassenleistungen nach BEMA ab?", "An die KZV", ["Direkt an den Patienten", "An die Zahnärztekammer", "An das Gesundheitsministerium"], "Die Kassenzahnärztliche Vereinigung prüft die Abrechnung und zahlt das Honorar an die Praxis aus."], ["Wie wird ein Honorar nach GOZ berechnet?", "Punktzahl × Punktwert × Steigerungsfaktor", ["Punktzahl × Steigerungsfaktor", "Festpreis, den die Krankenkasse vorgibt", "Punktzahl × Punktwert der KZV"], "Mit dem Steigerungsfaktor werden Schwierigkeit und Zeitaufwand berücksichtigt."], ["Wie hoch ist der Punktwert der GOZ?", "5,62421 Cent", ["1 Euro", "10 Cent", "Je nach Krankenkasse unterschiedlich"], "Der GOZ-Punktwert ist für alle gleich. Unterschiedliche Punktwerte gibt es beim BEMA (je nach KZV und Kasse)."], ["Welche Spanne hat der Steigerungsfaktor bei GOZ-Leistungen?", "1,0 bis 3,5", ["1,0 bis 2,3", "1,8 bis 2,5", "0,5 bis 5,0"], "1,0 ist der Einfachsatz, 3,5 der Höchstsatz, 2,3 der Regelhöchstsatz."], ["Bis zu welchem Faktor braucht man bei GOZ-Leistungen keine Begründung?", "2,3", ["1,0", "1,8", "3,5"], "Über 2,3 muss auf der Rechnung begründet werden. 1,8 ist die Grenze bei technischen GOÄ-Leistungen."], ["Was muss auf einer GOZ-Rechnung stehen, wenn der Faktor über 2,3 liegt?", "Eine verständliche und nachvollziehbare Begründung", ["Die Unterschrift der Krankenkasse", "Der BEMA-Betrag", "Nichts Zusätzliches"], "§ 10 GOZ: Die Begründung muss für den Patienten verständlich sein, z. B. besondere Schwierigkeit oder hoher Zeitaufwand."], ["Der Zahnarzt möchte den Faktor 4,0 berechnen. Was ist nötig?", "Eine schriftliche abweichende Vereinbarung vor der Behandlung", ["Eine Begründung auf der Rechnung reicht", "Eine Genehmigung der Zahnärztekammer", "Das ist nie erlaubt"], "§ 2 GOZ: Über 3,5 nur mit Vereinbarung, die der Patient VOR der Behandlung unterschreibt."], ["Eine Leistung ist in der GOZ nicht beschrieben. Wie wird sie berechnet?", "Analog nach einer gleichwertigen GOZ-Leistung", ["Gar nicht, sie ist kostenlos", "Nach BEMA", "Frei nach Zeitaufwand"], "§ 6 Abs. 1 GOZ: Analogberechnung nach Art, Kosten und Zeitaufwand gleichwertiger Leistung."], ["Ein Kassenpatient möchte statt der Kassenfüllung eine aufwändigere Kompositfüllung. Was wird vereinbart?", "Eine Mehrkostenvereinbarung vor der Behandlung", ["Ein Heil- und Kostenplan", "Eine Privatvereinbarung über die ganze Behandlung", "Nichts, die Kasse zahlt alles"], "§ 28 Abs. 2 SGB V: Kasse zahlt die vergleichbare Kassenfüllung, die Mehrkosten zahlt der Patient."], ["Ein Kassenpatient möchte ein Bleaching. Was ist nötig?", "Eine schriftliche Privatvereinbarung vor der Behandlung", ["Eine Mehrkostenvereinbarung", "Ein Heil- und Kostenplan", "Nichts, das zahlt die Kasse"], "Bleaching ist keine Kassenleistung. Für reine Privatleistungen braucht man eine Privatvereinbarung."]]}, {"key": "ko", "nr": "2", "tag": "KONSERVIEREND & ENDO", "titel": "Füllungen, Röntgen, Endo", "kompakt": [["BEMA: Untersuchung & Röntgen", ["<b>01 (U)</b> eingehende Untersuchung: 1× je Kalenderhalbjahr, frühestens nach 4 Monaten.", "<b>Ä1</b> Beratung. <b>8 (ViPr)</b> Sensibilitätsprüfung.", "Röntgen: <b>Ä925a</b> bis 2 Aufnahmen, <b>Ä935d</b> Panoramaaufnahme (OPG).", "<b>107 (Zst)</b> Zahnstein entfernen: je Sitzung, 1× pro Kalenderjahr."]], ["BEMA: Anästhesie & Füllungen", ["<b>40 (I)</b> Infiltrationsanästhesie, <b>41a (L1)</b> Leitungsanästhesie.", "Füllungen: <b>13a F1</b> einflächig, <b>13b F2</b> zweiflächig, <b>13c F3</b> dreiflächig, <b>13d F4</b> mehr als dreiflächig.", "<b>25 (Cp)</b> indirekte, <b>26 (P)</b> direkte Überkappung. <b>12 (bMF)</b> besondere Maßnahmen beim Präparieren oder Füllen."]], ["GOZ: Füllungen", ["<b>0010</b> eingehende Untersuchung, <b>0090</b> Infiltrations-, <b>0100</b> Leitungsanästhesie.", "Plastisch: <b>2050 / 2070 / 2090 / 2110</b> (ein-, zwei-, drei-, mehr als dreiflächig).", "Komposit adhäsiv: <b>2060 / 2080 / 2100 / 2120</b>.", "<b>2330</b> indirekte, <b>2340</b> direkte Überkappung."]], ["Endo: BEMA & GOZ", ["BEMA: <b>31 Trep1</b> Trepanation, <b>28 VitE</b> Vitalexstirpation, <b>32 WK</b> Aufbereitung, <b>34 Med</b> medikamentöse Einlage, <b>35 WF</b> Wurzelfüllung (je Kanal).", "GOZ: <b>2390</b> Trepanation, <b>2360</b> Exstirpation, <b>2400</b> elektrometrische Längenbestimmung, <b>2410</b> Aufbereitung, <b>2440</b> Wurzelfüllung (je Kanal)."]]], "fragen": [["Welche BEMA-Nummer hat die eingehende Untersuchung?", "01 (U)", ["Ä1", "04", "107"], "01 = eingehende Untersuchung. Ä1 ist die Beratung, 107 der Zahnstein."], ["Wie oft darf die 01 beim Kassenpatienten abgerechnet werden?", "1× je Kalenderhalbjahr, frühestens nach 4 Monaten", ["1× pro Quartal", "1× pro Kalenderjahr", "Bei jedem Besuch"], "Prüfungsklassiker: Kalenderhalbjahr UND mindestens 4 Monate Abstand."], ["Wie oft ist die Zahnsteinentfernung (107) Kassenleistung?", "1× pro Kalenderjahr", ["1× pro Quartal", "1× je Kalenderhalbjahr", "Unbegrenzt"], "Zst wird je Sitzung berechnet, aber nur einmal im Kalenderjahr."], ["Welche BEMA-Position hat die Sensibilitätsprüfung?", "8 (ViPr)", ["01 (U)", "Ä1", "40 (I)"], "ViPr = Vitalitätsprüfung, z. B. mit Kältespray."], ["Zwei Röntgen-Einzelaufnahmen beim Kassenpatienten. Welche Position?", "Ä925a", ["Ä935d", "01", "Ä925d"], "Ä925a = bis zu zwei Aufnahmen. Ä935d ist das OPG."], ["Welche BEMA-Position hat die Panoramaaufnahme (OPG)?", "Ä935d", ["Ä925a", "Ä925d", "01"], "OPG = Ä935d."], ["Welche BEMA-Position hat die Infiltrationsanästhesie?", "40 (I)", ["41a (L1)", "25 (Cp)", "8 (ViPr)"], "I = Infiltration, L1 = Leitung."], ["Leitungsanästhesie im Unterkiefer beim Kassenpatienten. Welche Position?", "41a (L1)", ["40 (I)", "43 (X1)", "13a (F1)"], "L1 (41a) = Leitungsanästhesie, z. B. am Foramen mandibulae."], ["Kassenpatient, Füllung mod. Welche Position?", "13c (F3)", ["13b (F2)", "13d (F4)", "13a (F1)"], "m, o, d = drei Flächen = F3."], ["Kassenpatient, Füllung mit vier Flächen (mobl). Welche Position?", "13d (F4)", ["13c (F3)", "13b (F2)", "12 (bMF)"], "F4 = mehr als dreiflächig."], ["Welche BEMA-Position hat die indirekte Überkappung?", "25 (Cp)", ["26 (P)", "12 (bMF)", "107 (Zst)"], "Cp = indirekt (Pulpa nicht eröffnet), P = direkt (Pulpa eröffnet)."], ["Privatpatient: Kompositfüllung adhäsiv, zweiflächig. Welche GOZ-Nummer?", "2080", ["2070", "2060", "2100"], "Adhäsiv: 2060, 2080, 2100, 2120. Die ungeraden Zehner (2050, 2070 ...) sind normale plastische Füllungen."], ["Welche GOZ-Nummer hat die direkte Überkappung?", "2340", ["2330", "2390", "2060"], "2330 indirekt, 2340 direkt."], ["Was zahlt ein Kassenpatient bei einer Mehrkostenvereinbarung für eine Füllung?", "Die Differenz zwischen GOZ-Honorar und der vergleichbaren BEMA-Füllung", ["Die ganze GOZ-Rechnung", "Nichts", "Nur die Materialkosten"], "Die Kasse übernimmt den Betrag der vergleichbaren Kassenfüllung."], ["Welche BEMA-Position hat die Wurzelfüllung je Kanal?", "35 (WF)", ["32 (WK)", "31 (Trep1)", "34 (Med)"], "WF = Wurzelfüllung, WK = Aufbereitung, Med = Einlage."], ["Ein Molar mit 3 Kanälen wird aufbereitet (Kasse). Was wird berechnet?", "32 (WK), dreimal", ["32 (WK), einmal", "35 (WF), dreimal", "31 (Trep1), dreimal"], "WK wird je Kanal berechnet."], ["Welche GOZ-Nummer hat die Trepanation?", "2390", ["2360", "2410", "2440"], "2390 Trepanation, 2360 Exstirpation, 2410 Aufbereitung, 2440 Wurzelfüllung."], ["Welche GOZ-Nummer hat die elektrometrische Längenbestimmung?", "2400", ["2390", "2410", "2440"], "Die Nummern folgen grob dem Ablauf: 2390, 2400, 2410, 2440."]]}, {"key": "ch", "nr": "3", "tag": "CHIRURGIE & PROPHYLAXE", "titel": "Extraktion und Individualprophylaxe", "kompakt": [["BEMA: Chirurgie", ["<b>43 (X1)</b> Entfernen eines einwurzeligen Zahnes, <b>44 (X2)</b> mehrwurzelig, <b>45 (X3)</b> tief frakturiert.", "<b>47a (Ost1)</b> Entfernen durch Osteotomie, <b>48 (Ost2)</b> verlagerter oder retinierter Zahn durch Osteotomie.", "<b>38 (N)</b> Nachbehandlung nach einem chirurgischen Eingriff (z. B. Tamponade wechseln)."]], ["GOZ: Chirurgie", ["<b>3000</b> Entfernung eines einwurzeligen Zahnes, <b>3010</b> mehrwurzelig."]], ["Individualprophylaxe (Kasse)", ["Für Kinder und Jugendliche vom <b>6. bis zum 18. Geburtstag</b>.", "<b>IP1</b> Mundhygienestatus, <b>IP2</b> Mundgesundheitsaufklärung, <b>IP4</b> lokale Fluoridierung.", "<b>IP5</b> Versiegelung kariesfreier Fissuren der bleibenden Molaren (6er und 7er)."]], ["Prophylaxe bei Erwachsenen", ["Zahnstein (107) ist 1× pro Kalenderjahr Kassenleistung.", "<b>PZR</b> ist keine Kassenleistung: privat nach <b>GOZ 1040</b> (je Zahn). Manche Kassen erstatten freiwillig einen Teil."]]], "fragen": [["Zahn 12 wird beim Kassenpatienten entfernt. Welche Position?", "43 (X1)", ["44 (X2)", "45 (X3)", "38 (N)"], "Frontzähne haben eine Wurzel: X1."], ["Zahn 46 wird beim Kassenpatienten entfernt. Welche Position?", "44 (X2)", ["43 (X1)", "45 (X3)", "47a (Ost1)"], "Molaren sind mehrwurzelig: X2."], ["Ein tief abgebrochener Zahn wird entfernt (Kasse). Welche Position?", "45 (X3)", ["44 (X2)", "43 (X1)", "38 (N)"], "X3 = tief frakturierter Zahn."], ["Welcher Zahn wird mit X1 abgerechnet?", "Zahn 33", ["Zahn 36", "Zahn 17", "Zahn 26"], "Eckzähne haben eine Wurzel. 36, 17 und 26 sind Molaren (mehrwurzelig)."], ["Zwei Tage nach der Extraktion wird die Tamponade gewechselt. Welche Position?", "38 (N)", ["43 (X1)", "107 (Zst)", "01 (U)"], "N = Nachbehandlung nach chirurgischem Eingriff."], ["Ein verlagerter Weisheitszahn wird operativ durch Osteotomie entfernt. Welche Position?", "48 (Ost2)", ["47a (Ost1)", "44 (X2)", "45 (X3)"], "Ost2 = verlagerter oder retinierter Zahn durch Osteotomie."], ["Privatpatient: ein mehrwurzeliger Zahn wird entfernt. Welche GOZ-Nummer?", "3010", ["3000", "2410", "1040"], "3000 einwurzelig, 3010 mehrwurzelig."], ["Für wen gibt es IP1, IP2 und IP4 als Kassenleistung?", "Kinder und Jugendliche vom 6. bis zum 18. Geburtstag", ["Nur Kinder unter 6 Jahren", "Alle Versicherten", "Nur Erwachsene ab 18"], "Individualprophylaxe = 6 bis unter 18 Jahre."], ["Was ist IP1?", "Mundhygienestatus", ["Lokale Fluoridierung", "Fissurenversiegelung", "Mundgesundheitsaufklärung"], "IP1 Status, IP2 Aufklärung, IP4 Fluoridierung, IP5 Versiegelung."], ["Was ist IP4?", "Lokale Fluoridierung", ["Mundhygienestatus", "Fissurenversiegelung", "Zahnsteinentfernung"], "IP4 = Fluoridlack oder -gel auf die Zähne."], ["Welche Zähne dürfen nach IP5 versiegelt werden?", "Kariesfreie Fissuren der bleibenden Molaren (6er und 7er)", ["Alle Milchzähne", "Alle Prämolaren und Molaren", "Jeder Zahn mit Karies"], "IP5 = Versiegelung kariesfreier Fissuren und Grübchen der Zähne 6 und 7."], ["Eine Erwachsene möchte eine professionelle Zahnreinigung. Wie wird sie abgerechnet?", "Privat nach GOZ 1040", ["BEMA 107 (Zst)", "IP1", "Als Kassenleistung 1× im Jahr"], "Die PZR ist für Erwachsene keine Kassenleistung."], ["Was gilt für die Zahnsteinentfernung beim erwachsenen Kassenpatienten?", "1× pro Kalenderjahr, je Sitzung berechnet", ["Je Zahn berechnet", "1× pro Quartal", "Gar nicht, nur privat"], "107 (Zst): einmal im Kalenderjahr, je Sitzung."]]}, {"key": "ze", "nr": "4", "tag": "ZAHNERSATZ", "titel": "Zahnersatz und Festzuschüsse", "kompakt": [["Heil- und Kostenplan", ["Vor jeder Zahnersatz-Behandlung beim Kassenpatienten: <b>HKP</b> bei der Krankenkasse einreichen.", "Die Kasse setzt den <b>Festzuschuss</b> fest. Der HKP ist <b>6 Monate</b> gültig."]], ["Festzuschuss & Bonus", ["Der Festzuschuss richtet sich nach dem <b>Befund</b>, nicht nach der gewählten Versorgung.", "<b>60 %</b> der Regelversorgung. Bonusheft 5 Jahre lückenlos: <b>70 %</b>. 10 Jahre: <b>75 %</b>.", "Bonusheft: unter 18 Jahren 1× je Kalenderhalbjahr, ab 18 Jahren 1× pro Kalenderjahr zur Untersuchung.", "<b>Härtefall</b> (geringes Einkommen): doppelter Festzuschuss, also bis zu 100 % der Regelversorgung."]], ["Versorgungsarten", ["<b>Regelversorgung:</b> was die Richtlinien als Standard vorsehen.", "<b>Gleichartig:</b> Regelversorgung plus Extras (z. B. Verblendung). Festzuschuss bleibt, Mehrkosten nach GOZ.", "<b>Andersartig:</b> ganz andere Versorgungsform (z. B. Implantat statt Brücke). Rechnung komplett nach GOZ, die Kasse zahlt den Festzuschuss an den Patienten."]], ["Befundklassen (Auswahl)", ["<b>1</b> erhaltungswürdiger, stark zerstörter Zahn (Krone).", "<b>2</b> zahnbegrenzte Lücke (Brücke).", "<b>4</b> zahnloser Kiefer.", "<b>6</b> Wiederherstellung / Reparatur von Zahnersatz.", "<b>7</b> Suprakonstruktion auf Implantaten erneuern oder wiederherstellen."]]], "fragen": [["Was muss vor einer Zahnersatz-Behandlung bei der Krankenkasse eingereicht werden?", "Ein Heil- und Kostenplan (HKP)", ["Eine Mehrkostenvereinbarung", "Eine Überweisung", "Die Patientenakte"], "Die Kasse setzt auf dem HKP den Festzuschuss fest."], ["Wie lange ist ein genehmigter HKP gültig?", "6 Monate", ["4 Wochen", "1 Jahr", "2 Jahre"], "Innerhalb von 6 Monaten muss der Zahnersatz eingegliedert sein."], ["Wonach richtet sich die Höhe des Festzuschusses?", "Nach dem Befund", ["Nach der gewählten Versorgung", "Nach dem Einkommen des Zahnarztes", "Nach dem Wunsch der Patientin"], "Befundorientiert: gleicher Befund = gleicher Zuschuss, egal welche Versorgung gewählt wird."], ["Wie hoch ist der Festzuschuss ohne Bonus?", "60 % der Regelversorgung", ["50 %", "70 %", "100 %"], "Grundzuschuss 60 %, mit Bonus 70 % oder 75 %."], ["Bonusheft seit 5 Jahren lückenlos. Wie hoch ist der Festzuschuss?", "70 % der Regelversorgung", ["60 %", "75 %", "80 %"], "5 Jahre = 70 %, 10 Jahre = 75 %."], ["Bonusheft seit 10 Jahren lückenlos. Wie hoch ist der Festzuschuss?", "75 % der Regelversorgung", ["70 %", "80 %", "100 %"], "10 Jahre lückenlos = 75 %."], ["Wie oft müssen Erwachsene für das Bonusheft zur Untersuchung?", "1× pro Kalenderjahr", ["1× je Kalenderhalbjahr", "Alle zwei Jahre", "1× pro Quartal"], "Kinder und Jugendliche unter 18: 1× je Kalenderhalbjahr."], ["Eine Patientin hat ein sehr geringes Einkommen (Härtefall). Was zahlt die Kasse?", "Den doppelten Festzuschuss, höchstens die Kosten der Regelversorgung", ["Nichts", "Nur 60 %", "Jeden gewünschten Zahnersatz komplett"], "Härtefall = bis zu 100 % der Regelversorgung. Teurere Wünsche zahlt sie selbst."], ["Was ist eine gleichartige Versorgung?", "Regelversorgung plus zusätzliche Leistungen, z. B. eine Verblendung", ["Eine ganz andere Versorgungsform", "Genau die Regelversorgung", "Zahnersatz ohne Festzuschuss"], "Der Festzuschuss bleibt, die Mehrkosten werden nach GOZ berechnet."], ["Statt einer Brücke bekommt ein Patient eine Implantatkrone. Welche Versorgung ist das?", "Andersartige Versorgung", ["Regelversorgung", "Gleichartige Versorgung", "Härtefallversorgung"], "Andersartig = eine andere Versorgungsform als die Regelversorgung."], ["Wie wird eine andersartige Versorgung abgerechnet?", "Komplett nach GOZ, die Kasse zahlt den Festzuschuss an den Patienten", ["Komplett über die KZV nach BEMA", "Die Kasse zahlt alles", "Gar kein Zuschuss"], "Der Patient bekommt die Rechnung und von seiner Kasse den Festzuschuss erstattet."], ["Zahn 26 ist stark zerstört und bekommt eine Krone. Welche Befundklasse?", "Befundklasse 1", ["Befundklasse 2", "Befundklasse 4", "Befundklasse 7"], "1 = erhaltungswürdiger, stark zerstörter Zahn."], ["Zahn 45 fehlt, die Nachbarzähne sind da. Welche Befundklasse?", "Befundklasse 2", ["Befundklasse 1", "Befundklasse 4", "Befundklasse 6"], "2 = zahnbegrenzte Lücke, typisch Brücke."], ["Der Oberkiefer ist komplett zahnlos. Welche Befundklasse?", "Befundklasse 4", ["Befundklasse 2", "Befundklasse 6", "Befundklasse 7"], "4 = zahnloser Kiefer, typisch Totalprothese."], ["Eine Prothese ist gebrochen und wird repariert. Welche Befundklasse?", "Befundklasse 6", ["Befundklasse 1", "Befundklasse 4", "Befundklasse 7"], "6 = Wiederherstellung oder Reparatur von Zahnersatz."]]}];
+const COL = {gr:"#0e7490",ko:"#b45309",ch:"#15803d",ze:"#be185d",mix:"#6d28d9",err:"#c2410c"};
+// ---------- Speicher (nur auf diesem Gerät)
+const KEY="zfaLF_abrechnung";
+let S={best:{},wrong:{},done:0,right:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ICO={gr:"📚",ko:"🦷",ch:"🪥",ze:"👑"};
+const allQ=[];DATA.forEach(l=>l.fragen.forEach((f,i)=>allQ.push({id:l.key+"-"+i,lf:l,f})));
+const byId=id=>allQ.find(q=>q.id===id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=document.getElementById("app");
+const esc=s=>String(s);
+let quiz=null, confirmReset=false;
+
+function home(){
+  const wrongN=Object.keys(S.wrong).length;
+  const pct=S.done?Math.round(S.right/S.done*100):0;
+  let h=`<div style="display:flex;justify-content:space-between;font-size:14px"><a href="index.html" style="color:var(--mut);text-decoration:none">‹ Startseite</a><a href="kariestherapie.html" style="color:var(--mut);text-decoration:none">Karies & Füllung ›</a></div><a href="pruefung.html" style="display:block;margin:10px 0 4px;padding:10px 14px;border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)">📝 <b>Prüfung üben</b>: Aufgaben im Kammer-Stil ›</a><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Abrechnung</h1>${FX.themeBtn()}</div><p class="sub">BEMA & GOZ, jeden Tag 1 % &nbsp;${FX.dayPill()}</p>
+  <div class="stats"><div class="stat"><b>${S.done}</b><span>beantwortet</span></div>
+  <div class="stat"><b>${pct}%</b><span>richtig</span></div>
+  <div class="stat"><b>${wrongN}</b><span>zum Üben</span></div></div>
+  <div class="extra">
+   <button class="tile" onclick="start('daily')"><b>⚡ 5 am Tag</b><span>5 zufällige Fragen</span></button>
+   <button class="tile" onclick="start('err')"><b>🔁 Fehler üben</b><span>${wrongN} offene Fragen</span></button>
+   <button class="tile" onclick="start('mix')" style="grid-column:span 2"><b>🎲 Alles gemischt</b><span>${allQ.length} Fragen aus allen Bereichen</span></button>
+  </div>`;
+  DATA.forEach(l=>{
+    const best=S.best[l.key]||0, n=l.fragen.length;
+    h+=`<div class="lf" style="--c:${COL[l.key]}"><div class="tag">${l.tag}</div><h3>${ICO[l.key]} ${l.titel}</h3>
+    <div class="bar"><i style="width:${Math.round(best/n*100)}%"></i></div>
+    <div class="meta">Bestes Ergebnis: ${best} / ${n}</div>
+    <div class="btns"><button class="btn" onclick="learn('${l.key}')">📖 Wissen</button>
+    <button class="btn p" onclick="start('${l.key}')">▶ Quiz starten</button></div></div>`;
+  });
+  h+= confirmReset
+   ? `<div class="confirm">Fortschritt wirklich löschen?<div class="btns"><button class="btn" onclick="confirmReset=false;home()">Abbrechen</button><button class="btn p" style="--c:#c2410c" onclick="doReset()">Löschen</button></div></div>`
+   : `<button class="reset" onclick="confirmReset=true;home()">Fortschritt zurücksetzen</button>`;
+  $.innerHTML=h; scrollTo(0,0);
+}
+function doReset(){S={best:{},wrong:{},done:0,right:0};save();confirmReset=false;home()}
+
+function learn(k){
+  const l=DATA.find(x=>x.key===k);
+  let h=`<div class="top" style="--c:${COL[k]}"><button class="back" onclick="home()">‹</button><div class="t">Kompaktwissen<small>${l.titel}</small></div></div>`;
+  l.kompakt.forEach(([t,pts])=>{h+=`<div class="wis" style="--c:${COL[k]}"><h4>${t}</h4><ul>${pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>`});
+  h+=`<button class="btn p wide" style="--c:${COL[k]}" onclick="start('${k}')">▶ Jetzt Quiz starten</button>`;
+  $.innerHTML=h; scrollTo(0,0);
+}
+
+function start(mode){
+  let qs, title, c=COL[mode]||COL.mix;
+  if(mode==="mix"){qs=shuffle(allQ);title="Alles gemischt"}
+  else if(mode==="daily"){qs=shuffle(allQ).slice(0,5);title="5 am Tag";c="#0f766e"}
+  else if(mode==="err"){qs=shuffle(Object.keys(S.wrong).map(byId).filter(Boolean));title="Fehler üben";c=COL.err;
+    if(!qs.length){$.innerHTML=`<div class="top"><button class="back" onclick="home()">‹</button><div class="t">Fehler üben</div></div><div class="empty">🎉 Keine offenen Fehler!<br>Mach ein Quiz. Falsche Antworten landen automatisch hier.</div>`;return}}
+  else{const l=DATA.find(x=>x.key===mode);qs=shuffle(allQ.filter(q=>q.lf.key===mode));title=l.titel}
+  FX.reset();quiz={mode,title,c,qs:qs.map(q=>({...q,opts:shuffle([q.f[1],...q.f[2]])})),i:0,right:0,answered:false,wrongs:[]};
+  showQ();
+}
+
+function showQ(){
+  const z=quiz,q=z.qs[z.i],n=z.qs.length,c=DATA.some(l=>l.key===z.mode)?z.c:COL[q.lf.key];
+  let h=`<div class="top"><button class="back" onclick="home()">‹</button><div class="t">${z.title}</div></div>
+  <div class="prog" style="--c:${z.c}"><div class="bar"><i style="width:${z.i/n*100}%"></i></div><span>${FX.pill()} ${z.i+1}/${n}</span></div>
+  <div class="qcard" style="--c:${c}"><div class="lbl">${q.lf.tag} · FRAGE ${z.i+1}</div><h2>${q.f[0]}</h2></div><div id="opts">`;
+  q.opts.forEach((o,j)=>{h+=`<button class="opt" data-j="${j}" onclick="pick(${j})"><span class="l">${"ABCD"[j]}</span><span>${o}</span></button>`});
+  h+=`</div><div id="after"></div>`;
+  $.innerHTML=h; scrollTo(0,0);
+  FX.bar(document.querySelector(".prog .bar i"),Math.max(0,z.i-1)/n*100,z.i/n*100);
+}
+
+function pick(j){
+  const z=quiz; if(z.answered)return; z.answered=true;
+  const q=z.qs[z.i], ok=q.opts[j]===q.f[1];
+  document.querySelectorAll(".opt").forEach((b,k)=>{
+    if(q.opts[k]===q.f[1])b.classList.add("ok"); else if(k===j)b.classList.add("bad"); else b.classList.add("dim");
+  });
+  {const bt=document.querySelectorAll(".opt")[j];ok?FX.ok(bt):FX.bad(bt)}
+  S.done++; if(ok){S.right++;z.right++;delete S.wrong[q.id]} else {S.wrong[q.id]=1;z.wrongs.push(q)}
+  save();
+  const last=z.i===z.qs.length-1;
+  document.getElementById("after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Richtig!":"✗ Leider falsch. Richtig ist: "+q.f[1]}</b>${q.f[3]}</div>
+  <button class="btn p wide" style="--c:${z.c}" onclick="next()">${last?"Ergebnis ansehen":"Weiter →"}</button>`;
+  document.getElementById("after").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function next(){const z=quiz;z.answered=false;z.i++; if(z.i<z.qs.length)showQ(); else result()}
+
+function result(){
+  const z=quiz,n=z.qs.length,p=Math.round(z.right/n*100);
+  if(DATA.some(l=>l.key===z.mode)) S.best[z.mode]=Math.max(S.best[z.mode]||0,z.right);
+  save();
+  const msg=p===100?"Perfekt! 🏆":p>=80?"Sehr stark! 💪":p>=50?"Gut dabei! 👍":"Dranbleiben, 1 % jeden Tag 🌱";
+  let h=`<div class="top"><button class="back" onclick="home()">‹</button><div class="t">${z.title}</div></div>
+  <div class="res">${FX.emoji(p)}<div class="ring" style="--c:${z.c};--p:${p}"><div>${p}%</div></div><h2>${msg}</h2><p class="sub">${z.right} von ${n} richtig</p></div>
+  <div class="btns"><button class="btn" onclick="home()">Startseite</button><button class="btn p" style="--c:${z.c}" onclick="start('${z.mode}')">Nochmal</button></div>`;
+  if(z.wrongs.length){h+=`<div class="list"><h3 style="font-size:16px;margin:20px 0 8px">Das solltest du dir nochmal ansehen</h3>`+
+    z.wrongs.map(q=>`<div class="wr">${q.f[0]}<br><b>→ ${q.f[1]}</b></div>`).join("")+`</div>`}
+  $.innerHTML=h; scrollTo(0,0);
+  FX.count(document.querySelector(".ring div"),p,"%"); FX.win(p);
+}
+home();
+</script>
+</body>
+</html>

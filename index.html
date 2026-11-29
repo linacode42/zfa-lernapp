@@ -507,6 +507,288 @@ const TOPICS = [
   {q:"Die Eltern verweigern die Genehmigung zu einem schwebend unwirksamen Vertrag. Folge?",o:["Er bleibt schwebend unwirksam","Er ist endgültig unwirksam","Er wird trotzdem wirksam","Er wird mit 18 automatisch wirksam"],a:1,w:"Bei Verweigerung ist der Vertrag endgültig unwirksam."},
   {q:"Was ist der Taschengeldparagraph?",o:["§ 1 BGB","§ 107 BGB","§ 110 BGB","§ 113 BGB"],a:2,w:"§ 110 BGB."}
  ]
+},
+{
+ id:"abr_grund", grp:"abr", ico:"🧾", title:"Abrechnung: Wer zahlt was?", sub:"BEMA, GOZ, GOÄ, KZV",
+ learn:`
+<h2>🧾 Abrechnung: Wer zahlt was?</h2>
+<div class="box why"><b class="lbl">Warum ist das wichtig?</b>Ohne Abrechnung bekommt die Praxis kein Geld. Als ZFA trägst du die Leistungen ein. Wer falsch abrechnet, verschenkt Geld oder bekommt Ärger mit der KZV. Und: Fast jede Klassenarbeit fängt mit der Frage an, wer hier eigentlich bezahlt.</div>
+<table>
+<tr><th></th><th>Kassenpatient</th><th>Privatpatient</th></tr>
+<tr><td>Versicherung</td><td>GKV (z. B. AOK, TK)</td><td>PKV</td></tr>
+<tr><td>Gebührenordnung</td><td><b>BEMA</b></td><td><b>GOZ</b> (+ GOÄ)</td></tr>
+<tr><td>Abrechnung an</td><td>die <b>KZV</b></td><td>den <b>Patienten</b> selbst</td></tr>
+<tr><td>Nachweis</td><td>eGK, 1× pro Quartal einlesen</td><td>keine Karte nötig</td></tr>
+</table>
+<h3>Die Gebührenordnungen</h3>
+<ul>
+<li><b>BEMA</b> = Bewertungsmaßstab für zahnärztliche Leistungen. Alle Kassenleistungen mit Nummer, Kürzel und Punktzahl.</li>
+<li><b>GOZ</b> = Gebührenordnung für Zahnärzte. Für Privatpatienten und Privatleistungen.</li>
+<li><b>GOÄ</b> = Gebührenordnung für Ärzte. Beim Privatpatienten z. B. für <b>Röntgen</b> und <b>Beratung</b>.</li>
+</ul>
+<h3>Die Teile des BEMA</h3>
+<ul>
+<li><b>Teil 1:</b> konservierende und chirurgische Leistungen, Röntgen (das lernst du jetzt)</li>
+<li>Teil 2: Kieferbruch, Kiefergelenk · Teil 3: Kieferorthopädie · Teil 4: Parodontitis · Teil 5: Zahnersatz</li>
+</ul>
+<h3>Wer ist wer?</h3>
+<ul>
+<li><b>KZV</b> (Kassenzahnärztliche Vereinigung): bekommt die Kassenabrechnung, prüft sie und zahlt das Honorar an die Praxis. Mitglieder: Vertragszahnärzte.</li>
+<li><b>Krankenkasse</b>: bezahlt die KZV.</li>
+<li><b>Zahnärztekammer</b>: Berufsvertretung aller Zahnärzte, zuständig für deine Ausbildung und Prüfung.</li>
+<li><b>Berufsgenossenschaft</b>: zahlt bei Arbeits- und Wegeunfällen, nicht die Krankenkasse.</li>
+</ul>
+<p>Abgerechnet wird bei Kassenpatienten pro <b>Quartal</b> (Vierteljahr): Januar bis März, April bis Juni, Juli bis September, Oktober bis Dezember.</p>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Röntgen beim Privatpatienten steht <b>nicht</b> in der GOZ, sondern in der <b>GOÄ</b>. Und: Die Kasse zahlt nicht direkt an die Praxis, sondern über die KZV.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b><b>B</b>EMA = <b>B</b>ezahlt die Kasse. <b>G</b>OZ = <b>G</b>eld direkt vom Patienten. GO<b>Ä</b> = <b>Ä</b>rztliches wie Röntgen.</div>`,
+ cards:[
+  ["Wofür steht BEMA?","Bewertungsmaßstab für zahnärztliche Leistungen (Kassenleistungen)"],
+  ["Wofür steht GOZ?","Gebührenordnung für Zahnärzte (Privatleistungen)"],
+  ["Wofür steht GOÄ?","Gebührenordnung für Ärzte, z. B. Röntgen beim Privatpatienten"],
+  ["An wen geht die Abrechnung der Kassenleistungen?","An die KZV (Kassenzahnärztliche Vereinigung)"],
+  ["Wer bekommt die Rechnung beim Privatpatienten?","Der Patient selbst. Er reicht sie bei seiner PKV ein."],
+  ["Wie oft wird die eGK eingelesen?","Mindestens 1× pro Quartal"],
+  ["Was steht in BEMA Teil 1?","Konservierende und chirurgische Leistungen, Röntgen"],
+  ["Wer zahlt nach einem Arbeitsunfall?","Die Berufsgenossenschaft"]
+ ],
+ quiz:[
+  {q:"Ein Kassenpatient bekommt eine Füllung. Nach welcher Gebührenordnung wird abgerechnet?",o:["GOZ","BEMA","GOÄ","SGB V"],a:1,w:"Kassenpatient = BEMA. GOZ gilt für Privatpatienten."},
+  {q:"An wen schickt die Praxis die Abrechnung der Kassenleistungen?",o:["An den Patienten","An die Zahnärztekammer","An die KZV","An das Finanzamt"],a:2,w:"Die KZV prüft die Abrechnung, bekommt das Geld von den Kassen und zahlt das Honorar an die Praxis."},
+  {q:"Ein Privatpatient bekommt ein Röntgenbild. Wo steht diese Leistung?",o:["BEMA","GOZ","GOÄ","BMV-Z"],a:2,w:"Röntgen ist eine ärztliche Leistung: GOÄ."},
+  {q:"Was ist ein Quartal?",o:["Ein Monat","Ein Vierteljahr (3 Monate)","Ein halbes Jahr","Ein Jahr"],a:1,w:"Kassenleistungen werden quartalsweise abgerechnet."},
+  {q:"Welcher BEMA-Teil enthält Füllungen, Extraktionen und Röntgen?",o:["Teil 1","Teil 3","Teil 4","Teil 5"],a:0,w:"Teil 1: konservierend, chirurgisch, Röntgen. Teil 3 KFO, Teil 4 PAR, Teil 5 Zahnersatz."},
+  {q:"Ein Patient bricht sich auf dem Weg zur Arbeit einen Zahn ab. Wer trägt die Kosten?",o:["Die Krankenkasse","Die Berufsgenossenschaft","Der Patient","Der Arbeitgeber direkt"],a:1,w:"Wegeunfall = Arbeitsunfall. Zuständig ist die gesetzliche Unfallversicherung (Berufsgenossenschaft)."},
+  {q:"Wer ist Mitglied der KZV?",o:["Alle Zahnärzte","Vertragszahnärzte (mit Kassenzulassung)","Alle ZFA","Alle Kassenpatienten"],a:1,w:"KZV = Vertragszahnärzte. Die Zahnärztekammer = alle Zahnärzte."}
+ ]
+},
+{
+ id:"abr_goz", grp:"abr", ico:"🧮", title:"GOZ: Rechnen mit dem Faktor", sub:"Punktwert, 2,3 und 3,5",
+ learn:`
+<h2>🧮 GOZ: Rechnen mit dem Faktor</h2>
+<div class="box why"><b class="lbl">Warum ein Faktor?</b>Bei Privatpatienten gibt es keinen festen Preis. Eine schwierige Füllung macht mehr Arbeit als eine leichte. Mit dem Steigerungsfaktor passt der Zahnarzt das Honorar an. In Klassenarbeiten kommt dazu fast immer eine Rechenaufgabe.</div>
+<div class="box tip"><b class="lbl">Die Formel</b><b>Gebühr = Punktzahl × Punktwert × Steigerungsfaktor</b><br>Punktwert GOZ: <b>5,62421 Cent</b> = 0,0562421 €</div>
+<h3>Die Faktoren</h3>
+<table>
+<tr><th></th><th>Einfach</th><th>Regelhöchstsatz</th><th>Höchstsatz</th></tr>
+<tr><td>GOZ (zahnärztlich)</td><td>1,0</td><td><b>2,3</b></td><td><b>3,5</b></td></tr>
+<tr><td>GOÄ persönlich (z. B. Beratung)</td><td>1,0</td><td>2,3</td><td>3,5</td></tr>
+<tr><td>GOÄ technisch (z. B. Röntgen)</td><td>1,0</td><td><b>1,8</b></td><td><b>2,5</b></td></tr>
+</table>
+<h3>Rechenbeispiel: Leistung mit 100 Punkten</h3>
+<ul>
+<li>1,0-fach: 100 × 0,0562421 € = <b>5,62 €</b></li>
+<li>2,3-fach: 100 × 0,0562421 € × 2,3 = 12,9357 € ≈ <b>12,94 €</b></li>
+<li>3,5-fach: 100 × 0,0562421 € × 3,5 = 19,6847 € ≈ <b>19,68 €</b></li>
+</ul>
+<h3>Die Regeln</h3>
+<ul>
+<li>Bis <b>2,3</b>: einfach berechnen, keine Begründung.</li>
+<li>Über 2,3 bis 3,5: <b>schriftliche Begründung</b> auf der Rechnung, verständlich und nachvollziehbar (§ 10 GOZ). Beispiel: „besondere Schwierigkeit wegen tief zerstörtem Zahn“.</li>
+<li>Über 3,5: <b>abweichende Vereinbarung</b> (§ 2 GOZ). Schriftlich, <b>vor</b> der Behandlung, im persönlichen Gespräch. Der Patient bekommt eine Kopie.</li>
+<li>Leistung steht nicht in der GOZ: <b>Analogberechnung</b> (§ 6 Abs. 1 GOZ) nach einer gleichwertigen Leistung.</li>
+</ul>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Cent in Euro umrechnen! 5,62421 Cent = 0,0562421 €. Wer mit 5,62421 rechnet, bekommt Fantasiebeträge. Und erst <b>ganz am Ende</b> auf 2 Nachkommastellen runden.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>„Bis <b>zwei-drei</b>, ist alles frei. Bis <b>drei-fünf</b>, schreib den Grund. Über drei-fünf: <b>vorher</b> unterschreiben.“</div>`,
+ cards:[
+  ["GOZ-Formel?","Punktzahl × Punktwert × Steigerungsfaktor"],
+  ["GOZ-Punktwert?","5,62421 Cent (= 0,0562421 €)"],
+  ["Regelhöchstsatz GOZ?","2,3-fach"],
+  ["Höchstsatz GOZ?","3,5-fach"],
+  ["Faktor über 2,3: was ist nötig?","Schriftliche, verständliche Begründung auf der Rechnung"],
+  ["Faktor über 3,5: was ist nötig?","Abweichende Vereinbarung (§ 2 GOZ): schriftlich, vor der Behandlung"],
+  ["Röntgen nach GOÄ: Regelhöchstsatz und Höchstsatz?","1,8 und 2,5"],
+  ["Leistung fehlt in der GOZ: was tun?","Analogberechnung nach § 6 Abs. 1 GOZ"]
+ ],
+ quiz:[
+  {q:"Eine GOZ-Leistung hat 200 Punkte. Wie hoch ist das Honorar beim 1,0-fachen Satz?",o:["11,25 €","1.124,84 €","5,62 €","22,50 €"],a:0,w:"200 × 0,0562421 € = 11,24842 € ≈ 11,25 €."},
+  {q:"Dieselbe Leistung (200 Punkte) mit Faktor 2,3?",o:["11,25 €","39,37 €","25,87 €","46,00 €"],a:2,w:"200 × 0,0562421 € × 2,3 = 25,8714 € ≈ 25,87 €. 39,37 € wäre der 3,5-fache Satz."},
+  {q:"Bis zu welchem Faktor braucht man bei GOZ-Leistungen keine Begründung?",o:["1,8","2,3","2,5","3,5"],a:1,w:"2,3 ist der Regelhöchstsatz. 1,8 gilt bei technischen GOÄ-Leistungen wie Röntgen."},
+  {q:"Der Zahnarzt berechnet eine Füllung mit Faktor 3,0. Was muss auf die Rechnung?",o:["Nichts weiter","Eine verständliche Begründung","Die Unterschrift der Kasse","Ein Stempel der KZV"],a:1,w:"Über 2,3 bis 3,5: Begründung nach § 10 GOZ."},
+  {q:"Für eine Leistung soll Faktor 4,0 berechnet werden. Wann wird die Vereinbarung geschlossen?",o:["Nach der Behandlung","Zusammen mit der Rechnung","Vor der Behandlung, schriftlich","Gar nicht, mündlich reicht"],a:2,w:"§ 2 GOZ: abweichende Vereinbarung vor der Behandlung, schriftlich, persönliches Gespräch."},
+  {q:"Welcher Regelhöchstsatz gilt für Röntgen nach GOÄ?",o:["2,3","1,8","3,5","1,0"],a:1,w:"Technische Leistungen: 1,8 Regelhöchstsatz, 2,5 Höchstsatz."},
+  {q:"Wie viel sind 5,62421 Cent in Euro?",o:["5,62421 €","0,562421 €","0,0562421 €","56,2421 €"],a:2,w:"100 Cent = 1 €, also Komma zwei Stellen nach links."},
+  {q:"Wann wird bei der GOZ-Rechnung gerundet?",o:["Nach jedem Schritt","Erst ganz am Ende auf 2 Nachkommastellen","Gar nicht","Immer auf volle Euro"],a:1,w:"Zwischenergebnisse nicht runden, sonst stimmt der Cent-Betrag am Ende nicht."}
+ ]
+},
+{
+ id:"abr_vereinb", grp:"abr", ico:"✍️", title:"Vereinbarungen mit Patienten", sub:"Mehrkosten, privat, abweichend",
+ learn:`
+<h2>✍️ Vereinbarungen mit Patienten</h2>
+<div class="box why"><b class="lbl">Warum vereinbaren?</b>Die Kasse zahlt nur, was ausreichend, zweckmäßig und wirtschaftlich ist. Will ein Kassenpatient mehr, muss das <b>vorher schriftlich</b> vereinbart werden. Ohne Vereinbarung darf die Praxis das Geld vom Patienten nicht verlangen.</div>
+<table>
+<tr><th>Vereinbarung</th><th>Wann?</th><th>Grundlage</th></tr>
+<tr><td><b>Mehrkosten&shy;vereinbarung</b></td><td>Kassenpatient will eine aufwändigere <b>Füllung</b></td><td>§ 28 Abs. 2 SGB V</td></tr>
+<tr><td><b>Privat&shy;vereinbarung</b></td><td>Kassenpatient will eine reine Privatleistung (z. B. Bleaching)</td><td>Bundesmantelvertrag Zahnärzte (BMV-Z)</td></tr>
+<tr><td><b>Abweichende Vereinbarung</b></td><td>Faktor über 3,5</td><td>§ 2 GOZ</td></tr>
+<tr><td><b>Heil- und Kostenplan</b></td><td>z. B. Zahnersatz beim Kassenpatienten</td><td>wird bei der Kasse eingereicht</td></tr>
+</table>
+<h3>Mehrkosten: so wird gerechnet</h3>
+<p>Die Kasse zahlt die <b>vergleichbare Kassenfüllung</b> (BEMA). Der Patient zahlt den <b>Rest</b> bis zum GOZ-Honorar.</p>
+<ul><li><i>Beispielwerte:</i> Kompositfüllung GOZ 2080 = 90,00 €. Vergleichbare Kassenfüllung F2 = 40,00 €. Patient zahlt <b>50,00 €</b>.</li></ul>
+<h3>Für alle Vereinbarungen gilt</h3>
+<ul><li><b>schriftlich</b></li><li><b>vor</b> der Behandlung</li><li>Patient wird über die Kosten aufgeklärt und unterschreibt</li></ul>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Mehrkosten: Die Kasse zahlt <b>mit</b> (den BEMA-Anteil). Privatvereinbarung: Die Kasse zahlt für diese Leistung <b>gar nichts</b>.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b><b>Mehr</b>kosten = Kasse zahlt das Normale, Patient das <b>Mehr</b>. <b>Privat</b> = Patient zahlt <b>alles</b>.</div>`,
+ cards:[
+  ["Wann macht man eine Mehrkostenvereinbarung?","Kassenpatient will eine aufwändigere Füllung als die Kassenfüllung"],
+  ["Wann macht man eine Privatvereinbarung?","Kassenpatient will eine reine Privatleistung (z. B. Bleaching)"],
+  ["Wann braucht man eine abweichende Vereinbarung?","Wenn der Faktor über 3,5 liegen soll (§ 2 GOZ)"],
+  ["Was zahlt der Patient bei Mehrkosten?","GOZ-Honorar minus Betrag der vergleichbaren Kassenfüllung"],
+  ["Was gilt für alle Vereinbarungen?","Schriftlich und VOR der Behandlung"],
+  ["Rechtsgrundlage der Mehrkostenvereinbarung?","§ 28 Abs. 2 SGB V"]
+ ],
+ quiz:[
+  {q:"Ein Kassenpatient will eine hochwertige Kompositfüllung statt der Kassenfüllung. Was wird gemacht?",o:["Privatvereinbarung","Mehrkostenvereinbarung","Heil- und Kostenplan","Nichts, die Kasse zahlt alles"],a:1,w:"Bei Füllungen gibt es die Mehrkostenvereinbarung: Kasse zahlt die vergleichbare Kassenfüllung mit."},
+  {q:"Ein Kassenpatient möchte ein Bleaching. Was ist nötig?",o:["Mehrkostenvereinbarung","Privatvereinbarung","Abweichende Vereinbarung","Überweisung"],a:1,w:"Bleaching ist keine Kassenleistung: reine Privatleistung, Privatvereinbarung."},
+  {q:"Wann muss eine Vereinbarung unterschrieben werden?",o:["Vor der Behandlung","Während der Behandlung","Nach der Behandlung","Mit der Rechnung"],a:0,w:"Immer vorher, sonst ist sie unwirksam."},
+  {q:"Beispielwerte: GOZ-Honorar 120,00 €, vergleichbare Kassenfüllung 45,00 €. Was zahlt der Patient?",o:["120,00 €","45,00 €","75,00 €","165,00 €"],a:2,w:"120,00 € − 45,00 € = 75,00 €. Den Rest übernimmt die Kasse über die KZV."},
+  {q:"Was zahlt die Kasse bei einer Privatvereinbarung?",o:["Den BEMA-Anteil","Die Hälfte","Nichts für diese Leistung","Alles"],a:2,w:"Privatvereinbarung = Patient zahlt die Leistung komplett selbst."},
+  {q:"Welche Vereinbarung braucht man für Faktor 4,0?",o:["Mehrkostenvereinbarung","Abweichende Vereinbarung nach § 2 GOZ","Privatvereinbarung","Keine"],a:1,w:"Über 3,5 nur mit abweichender Vereinbarung."}
+ ]
+},
+{
+ id:"abr_kons", grp:"abr", ico:"🦷", title:"Untersuchung, Röntgen, Füllungen", sub:"LF 4 abrechnen: BEMA & GOZ",
+ learn:`
+<h2>🦷 Untersuchung, Röntgen, Füllungen</h2>
+<div class="box why"><b class="lbl">Warum zuerst diese?</b>Untersuchung, Röntgen, Spritze und Füllung kommen jeden Tag in der Praxis vor. Wer diese Positionen sicher kann, hat schon einen großen Teil der Abrechnung drauf.</div>
+<table>
+<tr><th>Leistung</th><th>BEMA (Kasse)</th><th>GOZ / GOÄ (privat)</th></tr>
+<tr><td>Eingehende Untersuchung</td><td><b>01</b> (U)</td><td>GOZ 0010</td></tr>
+<tr><td>Beratung</td><td><b>Ä1</b></td><td>GOÄ 1</td></tr>
+<tr><td>Sensibilitätsprüfung</td><td><b>8</b> (ViPr)</td><td>GOZ 0070</td></tr>
+<tr><td>Röntgen bis 2 Aufnahmen</td><td><b>Ä925a</b></td><td>GOÄ 5000 (je Aufnahme)</td></tr>
+<tr><td>Panoramaaufnahme (OPG)</td><td><b>Ä935d</b></td><td>GOÄ 5004</td></tr>
+<tr><td>Infiltrationsanästhesie</td><td><b>40</b> (I)</td><td>GOZ 0090</td></tr>
+<tr><td>Leitungsanästhesie</td><td><b>41a</b> (L1)</td><td>GOZ 0100</td></tr>
+<tr><td>Besondere Maßnahmen beim Präparieren/Füllen</td><td><b>12</b> (bMF)</td><td>GOZ 2030</td></tr>
+<tr><td>Indirekte Überkappung</td><td><b>25</b> (Cp)</td><td>GOZ 2330</td></tr>
+<tr><td>Direkte Überkappung</td><td><b>26</b> (P)</td><td>GOZ 2340</td></tr>
+<tr><td>Zahnstein entfernen</td><td><b>107</b> (Zst)</td><td>privat: PZR GOZ 1040</td></tr>
+</table>
+<h3>Füllungen</h3>
+<table>
+<tr><th>Flächen</th><th>BEMA</th><th>GOZ plastisch</th><th>GOZ Komposit adhäsiv</th></tr>
+<tr><td>1</td><td>13a (F1)</td><td>2050</td><td>2060</td></tr>
+<tr><td>2</td><td>13b (F2)</td><td>2070</td><td>2080</td></tr>
+<tr><td>3</td><td>13c (F3)</td><td>2090</td><td>2100</td></tr>
+<tr><td>mehr als 3</td><td>13d (F4)</td><td>2110</td><td>2120</td></tr>
+</table>
+<p>Flächen zählen: m, o, d, b (oder v), l (oder p), bei Frontzähnen i. Beispiel: <b>mod</b> = 3 Flächen = F3.</p>
+<h3>Wie oft?</h3>
+<ul>
+<li><b>01:</b> 1× je Kalenderhalbjahr, frühestens nach 4 Monaten.</li>
+<li><b>107 (Zst):</b> je Sitzung, 1× pro Kalenderjahr.</li>
+<li><b>Ä925:</b> a bis 2 Aufnahmen, b bis 5, c bis 8, d Status (mehr als 8).</li>
+</ul>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Ä925a gilt für <b>bis zu zwei</b> Aufnahmen zusammen, nicht je Aufnahme. Beim Privatpatienten dagegen GOÄ 5000 <b>je</b> Aufnahme.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>F wie <b>F</b>lächen: F1 = 1 Fläche bis F4 = mehr als 3. Und 13 <b>a, b, c, d</b> = <b>1, 2, 3, 4</b>. GOZ adhäsiv sind die <b>geraden</b> Zahlen: 20<b>6</b>0, 20<b>8</b>0, 21<b>0</b>0, 21<b>2</b>0.</div>`,
+ cards:[
+  ["BEMA eingehende Untersuchung?","01 (U): 1× je Kalenderhalbjahr, frühestens nach 4 Monaten"],
+  ["BEMA Beratung?","Ä1"],
+  ["BEMA Röntgen bis 2 Aufnahmen?","Ä925a"],
+  ["BEMA Panoramaaufnahme (OPG)?","Ä935d"],
+  ["BEMA Infiltration / Leitung?","40 (I) / 41a (L1)"],
+  ["BEMA Füllung mod?","13c (F3)"],
+  ["BEMA indirekte / direkte Überkappung?","25 (Cp) / 26 (P)"],
+  ["BEMA Zahnstein entfernen?","107 (Zst): 1× pro Kalenderjahr"],
+  ["GOZ Komposit adhäsiv, zweiflächig?","2080"],
+  ["Röntgen beim Privatpatienten?","GOÄ 5000 je Zahnaufnahme"]
+ ],
+ quiz:[
+  {q:"Welche BEMA-Nummer hat die eingehende Untersuchung?",o:["Ä1","01","107","8"],a:1,w:"01 (U). Ä1 ist die Beratung, 8 die Sensibilitätsprüfung."},
+  {q:"Wie oft darf die 01 abgerechnet werden?",o:["Bei jedem Besuch","1× pro Quartal","1× je Kalenderhalbjahr, frühestens nach 4 Monaten","1× pro Jahr"],a:2,w:"Klassiker in jeder Arbeit: Kalenderhalbjahr UND 4 Monate Abstand."},
+  {q:"Kassenpatient, Füllung mod an Zahn 36. Welche Position?",o:["13b (F2)","13c (F3)","13d (F4)","13a (F1)"],a:1,w:"m, o, d = 3 Flächen = F3 = 13c."},
+  {q:"Kassenpatient, Füllung mobl. Welche Position?",o:["13c (F3)","13d (F4)","13b (F2)","12 (bMF)"],a:1,w:"4 Flächen = mehr als dreiflächig = F4 = 13d."},
+  {q:"Zwei Röntgen-Einzelaufnahmen beim Kassenpatienten. Was wird berechnet?",o:["2× Ä925a","1× Ä925a","1× Ä935d","1× Ä925b"],a:1,w:"Ä925a deckt bis zu zwei Aufnahmen ab."},
+  {q:"Welche Position hat die Leitungsanästhesie beim Kassenpatienten?",o:["40 (I)","41a (L1)","43 (X1)","8 (ViPr)"],a:1,w:"L1 = Leitung (41a), I = Infiltration (40)."},
+  {q:"Die Pulpa wird bei der Kariesentfernung NICHT eröffnet, aber mit Calciumhydroxid geschützt. Position?",o:["26 (P)","25 (Cp)","12 (bMF)","13a (F1)"],a:1,w:"Cp = indirekte Überkappung (Pulpa nicht eröffnet). P = direkt (Pulpa eröffnet)."},
+  {q:"Wie oft ist Zahnstein entfernen (107) Kassenleistung?",o:["1× pro Quartal","1× je Kalenderhalbjahr","1× pro Kalenderjahr","Unbegrenzt"],a:2,w:"Zst: je Sitzung, aber nur einmal im Kalenderjahr."},
+  {q:"Privatpatient, Komposit in Adhäsivtechnik, dreiflächig. Welche GOZ-Nummer?",o:["2090","2100","2080","2120"],a:1,w:"Adhäsiv: 2060, 2080, 2100, 2120. 2090 wäre die normale plastische dreiflächige Füllung."},
+  {q:"Privatpatient bekommt zwei Röntgen-Einzelaufnahmen. Was wird berechnet?",o:["1× GOÄ 5000","2× GOÄ 5000","1× Ä925a","2× GOZ 0010"],a:1,w:"GOÄ 5000 wird je Aufnahme berechnet. Ä925a gibt es nur im BEMA."}
+ ]
+},
+{
+ id:"abr_endo", grp:"abr", ico:"🔬", title:"Endo abrechnen", sub:"LF 5: Wurzelkanalbehandlung",
+ learn:`
+<h2>🔬 Endo abrechnen</h2>
+<div class="box why"><b class="lbl">Warum genau aufpassen?</b>Eine Wurzelkanalbehandlung hat viele Schritte, und viele Positionen werden <b>je Kanal</b> berechnet. Wer die Kanäle vergisst, verschenkt Geld.</div>
+<table>
+<tr><th>Schritt</th><th>BEMA (Kasse)</th><th>GOZ (privat)</th></tr>
+<tr><td>Trepanation (Zahn eröffnen)</td><td><b>31</b> (Trep1)</td><td>2390</td></tr>
+<tr><td>Vitalexstirpation, je Kanal</td><td><b>28</b> (VitE)</td><td>2360</td></tr>
+<tr><td>Längenbestimmung elektrometrisch, je Kanal</td><td>(Röntgenmessaufnahme: Ä925a)</td><td>2400</td></tr>
+<tr><td>Aufbereitung, je Kanal</td><td><b>32</b> (WK)</td><td>2410</td></tr>
+<tr><td>Medikamentöse Einlage</td><td><b>34</b> (Med)</td><td></td></tr>
+<tr><td>Wurzelfüllung, je Kanal</td><td><b>35</b> (WF)</td><td>2440</td></tr>
+</table>
+<p>Außerdem im BEMA: <b>27</b> (Pulp) Pulpotomie, <b>29</b> (Dev) Devitalisierung.</p>
+<h3>Wie viele Kanäle?</h3>
+<ul><li>Frontzähne: meist 1 · erster OK-Prämolar: meist 2 · OK-Molaren: 3 (oft 4) · UK-Molaren: meist 3</li></ul>
+<p>Beispiel Kasse, Zahn 36 mit 3 Kanälen: Trep1 1×, VitE 3×, WK 3×, WF 3×.</p>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Bei <b>Molaren</b> zahlt die Kasse die Wurzelbehandlung nur in bestimmten Fällen, z. B. wenn damit eine geschlossene Zahnreihe erhalten oder vorhandener Zahnersatz gesichert wird. Sonst: Privatleistung.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>BEMA-Ablauf: <b>31 → 28 → 32 → 34 → 35</b>. GOZ-Nummern steigen mit dem Ablauf: 23<b>9</b>0 auf, 24<b>0</b>0 messen, 24<b>1</b>0 feilen, 24<b>4</b>0 füllen.</div>`,
+ cards:[
+  ["BEMA Trepanation?","31 (Trep1)"],
+  ["BEMA Vitalexstirpation?","28 (VitE), je Kanal"],
+  ["BEMA Aufbereitung?","32 (WK), je Kanal"],
+  ["BEMA medikamentöse Einlage?","34 (Med)"],
+  ["BEMA Wurzelfüllung?","35 (WF), je Kanal"],
+  ["GOZ Trepanation / Aufbereitung / Wurzelfüllung?","2390 / 2410 / 2440"],
+  ["GOZ elektrometrische Längenbestimmung?","2400, je Kanal"],
+  ["Wann zahlt die Kasse Endo an Molaren?","Nur in bestimmten Fällen, z. B. um eine geschlossene Zahnreihe zu erhalten"]
+ ],
+ quiz:[
+  {q:"Welche BEMA-Position hat die Trepanation?",o:["28 (VitE)","31 (Trep1)","32 (WK)","35 (WF)"],a:1,w:"Trep1 = 31."},
+  {q:"Zahn 36 (3 Kanäle) wird aufbereitet. Was wird berechnet (Kasse)?",o:["1× 32 (WK)","3× 32 (WK)","3× 35 (WF)","3× 31 (Trep1)"],a:1,w:"WK wird je Kanal berechnet."},
+  {q:"Welche BEMA-Position ist die Wurzelfüllung?",o:["34 (Med)","32 (WK)","35 (WF)","27 (Pulp)"],a:2,w:"WF = 35, je Kanal."},
+  {q:"Was wird bei der Trepanation an einem 3-kanaligen Zahn berechnet?",o:["Trep1 1×","Trep1 3×","Trep1 2×","Gar nicht"],a:0,w:"Der Zahn wird einmal eröffnet: Trep1 einmal."},
+  {q:"Welche GOZ-Nummer hat die Aufbereitung je Kanal?",o:["2390","2400","2410","2440"],a:2,w:"2390 Trepanation, 2400 Längenbestimmung, 2410 Aufbereitung, 2440 Wurzelfüllung."},
+  {q:"Was ist 34 (Med)?",o:["Medikamentöse Einlage","Medizinische Beratung","Medikamentenverordnung","Messung der Länge"],a:0,w:"Med = medikamentöse Einlage, z. B. Calciumhydroxid zwischen zwei Sitzungen."},
+  {q:"Was gilt bei Wurzelbehandlungen an Molaren beim Kassenpatienten?",o:["Immer Kassenleistung","Nie Kassenleistung","Nur in bestimmten Fällen Kassenleistung","Nur bei Kindern"],a:2,w:"Zum Beispiel wenn eine geschlossene Zahnreihe erhalten oder vorhandener Zahnersatz gesichert wird."},
+  {q:"Die Pulpa ist lebendig und wird entfernt. Welche BEMA-Position?",o:["29 (Dev)","28 (VitE)","27 (Pulp)","34 (Med)"],a:1,w:"VitE = Vitalexstirpation (lebende Pulpa entfernen). Pulp = nur Kronenpulpa entfernen."}
+ ]
+},
+{
+ id:"abr_chir", grp:"abr", ico:"🪥", title:"Chirurgie abrechnen", sub:"LF 8: Extraktion, Osteotomie",
+ learn:`
+<h2>🪥 Chirurgie abrechnen</h2>
+<div class="box why"><b class="lbl">Worauf kommt es an?</b>Bei Extraktionen entscheidet die <b>Anzahl der Wurzeln</b> und <b>wie schwer</b> der Zahn herausgeht, welche Position berechnet wird. Deshalb musst du die Zähne kennen.</div>
+<table>
+<tr><th>Leistung</th><th>BEMA (Kasse)</th><th>GOZ (privat)</th></tr>
+<tr><td>Entfernen einwurzeliger Zahn</td><td><b>43</b> (X1)</td><td>3000</td></tr>
+<tr><td>Entfernen mehrwurzeliger Zahn</td><td><b>44</b> (X2)</td><td>3010</td></tr>
+<tr><td>Entfernen tief frakturierter Zahn</td><td><b>45</b> (X3)</td><td></td></tr>
+<tr><td>Entfernen durch Osteotomie</td><td><b>47a</b> (Ost1)</td><td></td></tr>
+<tr><td>Verlagerter / retinierter Zahn durch Osteotomie</td><td><b>48</b> (Ost2)</td><td></td></tr>
+<tr><td>Nachbehandlung (z. B. Tamponade wechseln)</td><td><b>38</b> (N)</td><td></td></tr>
+</table>
+<h3>Welcher Zahn hat wie viele Wurzeln?</h3>
+<ul>
+<li><b>Einwurzelig (X1):</b> Schneidezähne, Eckzähne, meist die Prämolaren (Ausnahme: erster OK-Prämolar oft zweiwurzelig)</li>
+<li><b>Mehrwurzelig (X2):</b> Molaren (6er, 7er, 8er)</li>
+</ul>
+<p>Beispiel Kasse: Zahn 46 wird gezogen, vorher Leitungsanästhesie. Berechnet: 41a (L1) + 44 (X2). Zwei Tage später Tamponade gewechselt: 38 (N).</p>
+<div class="box trap"><b class="lbl">Prüfungsfalle</b>Nicht X1 und X2 verwechseln! Ein <b>Molar</b> ist immer X2, auch wenn er leicht herausgeht. Und die Anästhesie wird <b>zusätzlich</b> berechnet.</div>
+<div class="box tip"><b class="lbl">Eselsbrücke</b>X<b>1</b> = <b>1</b> Wurzel, X<b>2</b> = <b>2</b> oder mehr Wurzeln, X<b>3</b> = richtig schwer (tief abgebrochen). <b>Ost</b> = <b>Ost</b>eotomie = Knochen wird weggefräst.</div>`,
+ cards:[
+  ["BEMA einwurzeliger Zahn entfernen?","43 (X1)"],
+  ["BEMA mehrwurzeliger Zahn entfernen?","44 (X2)"],
+  ["BEMA tief frakturierter Zahn?","45 (X3)"],
+  ["BEMA Entfernung durch Osteotomie?","47a (Ost1)"],
+  ["BEMA verlagerter Weisheitszahn durch Osteotomie?","48 (Ost2)"],
+  ["BEMA Nachbehandlung?","38 (N)"],
+  ["GOZ einwurzelig / mehrwurzelig entfernen?","3000 / 3010"]
+ ],
+ quiz:[
+  {q:"Zahn 12 wird beim Kassenpatienten entfernt. Welche Position?",o:["44 (X2)","43 (X1)","45 (X3)","38 (N)"],a:1,w:"Schneidezahn = eine Wurzel = X1."},
+  {q:"Zahn 37 wird beim Kassenpatienten entfernt. Welche Position?",o:["43 (X1)","44 (X2)","47a (Ost1)","38 (N)"],a:1,w:"Molar = mehrwurzelig = X2."},
+  {q:"Welcher Zahn wird mit X1 abgerechnet?",o:["36","26","43","17"],a:2,w:"43 ist der Eckzahn unten rechts: eine Wurzel. Die anderen sind Molaren."},
+  {q:"Ein tief abgebrochener Zahn wird entfernt (Kasse). Position?",o:["44 (X2)","45 (X3)","43 (X1)","48 (Ost2)"],a:1,w:"X3 = tief frakturierter Zahn."},
+  {q:"Ein verlagerter Weisheitszahn wird durch Osteotomie entfernt (Kasse). Position?",o:["47a (Ost1)","48 (Ost2)","45 (X3)","44 (X2)"],a:1,w:"Ost2 = verlagerter oder retinierter Zahn durch Osteotomie."},
+  {q:"Zwei Tage nach der Extraktion wird die Tamponade gewechselt. Position?",o:["38 (N)","01 (U)","43 (X1)","107 (Zst)"],a:0,w:"N = Nachbehandlung nach chirurgischem Eingriff."},
+  {q:"Zahn 46 wird mit Leitungsanästhesie entfernt (Kasse). Was wird berechnet?",o:["44 (X2)","41a (L1) + 44 (X2)","40 (I) + 43 (X1)","41a (L1) + 43 (X1)"],a:1,w:"Anästhesie wird zusätzlich berechnet. 46 ist ein Molar: X2."},
+  {q:"Privatpatient: Zahn 26 wird entfernt. Welche GOZ-Nummer?",o:["3000","3010","2410","1040"],a:1,w:"3000 einwurzelig, 3010 mehrwurzelig. 26 ist ein Molar."}
+ ]
 }
 ];
 
@@ -585,16 +867,17 @@ function viewLernen(){
  const known=Object.values(S.known).filter(Boolean).length;
  const allCards=TOPICS.reduce((s,t)=>s+t.cards.length,0);
  app.innerHTML=`<div class="fade">
- <header class="top"><div><span class="pill">ZFA · Wirtschaft</span><h1 style="margin-top:8px">Hey Lina! 👋</h1><div class="sub">Alle Prüfungsthemen, Schritt für Schritt.</div><div style="margin-top:6px">${FX.dayPill()}</div></div>${FX.themeBtn()}</header>
+ <header class="top"><div><span class="pill">ZFA · Wirtschaft & Abrechnung</span><h1 style="margin-top:8px">Hey Lina! 👋</h1><div class="sub">Alle Prüfungsthemen, Schritt für Schritt.</div><div style="margin-top:6px">${FX.dayPill()}</div></div>${FX.themeBtn()}</header>
  <div class="stats">
   <div class="stat"><b>${total}%</b><span>Fortschritt</span></div>
   <div class="stat"><b>${known}/${allCards}</b><span>Karten gewusst</span></div>
   <div class="stat"><b>${Object.keys(S.read).length}/${TOPICS.length}</b><span>Themen gelesen</span></div>
  </div>
- <a href="patienten.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">🤝</span><span style="flex:1"><b>Patienten betreuen</b><br><span class="muted" style="font-size:.9rem">LF 2 + 3: Empfang, Anamnese, Recht, Hygiene · 41 Fragen</span></span><span class="arrow">›</span></a>
- <a href="kariestherapie.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">🦷</span><span style="flex:1"><b>Karies- & Füllungstherapie</b><br><span class="muted" style="font-size:.9rem">LF 4 + 5: Karies, Füllung, Anästhesie, Endo · 53 Fragen</span></span><span class="arrow">›</span></a>
- <a href="pruefung.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">📝</span><span style="flex:1"><b>Prüfung üben</b><br><span class="muted" style="font-size:.9rem">Aufgaben verstehen + Prüfungsfälle im Kammer-Stil</span></span><span class="arrow">›</span></a>
- ${TOPICS.map(t=>{const p=topicProgress(t);return `<div class="card"><button class="topic" data-t="${t.id}">
+ <a href="patienten.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">🤝</span><span style="flex:1"><b>Patienten betreuen</b><br><span class="muted" style="font-size:.9rem">LF 2 + 3: Empfang, Anamnese, Recht, Hygiene, Abrechnung · 49 Fragen</span></span><span class="arrow">›</span></a>
+ <a href="kariestherapie.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">🦷</span><span style="flex:1"><b>Karies- & Füllungstherapie</b><br><span class="muted" style="font-size:.9rem">LF 4 + 5: Karies, Füllung, Endo, BEMA/GOZ · 61 Fragen</span></span><span class="arrow">›</span></a>
+ <a href="abrechnung.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">🧾</span><span style="flex:1"><b>Abrechnung</b><br><span class="muted" style="font-size:.9rem">BEMA, GOZ, Chirurgie, Prophylaxe, Zahnersatz · 60 Fragen</span></span><span class="arrow">›</span></a>
+ <a href="pruefung.html" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border-color:var(--teal)"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--teal-soft)">📝</span><span style="flex:1"><b>Prüfung üben</b><br><span class="muted" style="font-size:.9rem">Prüfungsfälle im Kammer-Stil + Abrechnung BEMA/GOZ</span></span><span class="arrow">›</span></a>
+ ${TOPICS.map((t,i)=>{const p=topicProgress(t);const hd=(i===0||TOPICS[i-1].grp!==t.grp)?`<h3 style="margin:22px 0 10px">${t.grp==="abr"?"🧾 Abrechnung (GOZ & BEMA)":"⚖️ Wirtschaft & Recht"}</h3>`:"";return hd+`<div class="card"><button class="topic" data-t="${t.id}">
   <span class="ico">${t.ico}</span><span style="flex:1"><span class="t">${t.title}</span><br><span class="s">${t.sub}</span><div class="bar"><i style="width:${p}%"></i></div></span><span class="arrow">›</span></button></div>`}).join("")}
  <p class="muted" style="font-size:.85rem;text-align:center">Tipp: Erst lesen, dann Karten, dann Quiz. Dein Fortschritt bleibt auf diesem Gerät gespeichert.</p>
  </div>`;
@@ -645,8 +928,8 @@ function drawCard(){
 let Q=null;
 function startQuiz(filter){
  S.quizFilter=filter;
- let qs=[];TOPICS.forEach(t=>{if(filter==="alle"||filter===t.id)t.quiz.forEach(q=>qs.push({...q,tid:t.id,ico:t.ico,topic:t.title}))});
- qs=shuffle(qs);if(filter==="alle")qs=qs.slice(0,15);
+ let qs=[];TOPICS.forEach(t=>{if(filter==="alle"||filter===t.id||(filter==="abr"&&t.grp==="abr"))t.quiz.forEach(q=>qs.push({...q,tid:t.id,ico:t.ico,topic:t.title}))});
+ qs=shuffle(qs);if(filter==="alle"||filter==="abr")qs=qs.slice(0,15);
  FX.reset();Q={qs,i:0,score:0,answered:false,wrong:[]};
  render();scrollTo(0,0);
 }
@@ -654,13 +937,14 @@ function viewQuiz(){
  if(!Q){
   app.innerHTML=`<div class="fade"><h2>❓ Quiz</h2><p class="muted">Wähle ein Thema oder mach den gemischten Prüfungsmodus (15 zufällige Fragen).</p>
   <div class="card"><button class="topic" data-q="alle"><span class="ico" style="background:var(--gold-soft)">🎯</span><span style="flex:1"><span class="t">Prüfungsmodus</span><br><span class="s">15 gemischte Fragen aus allen Themen</span></span><span class="arrow">›</span></button></div>
+  <div class="card"><button class="topic" data-q="abr"><span class="ico" style="background:var(--teal-soft)">🧾</span><span style="flex:1"><span class="t">Klassenarbeit Abrechnung</span><br><span class="s">15 gemischte Fragen aus GOZ & BEMA</span></span><span class="arrow">›</span></button></div>
   ${TOPICS.map(t=>`<div class="card"><button class="topic" data-q="${t.id}"><span class="ico">${t.ico}</span><span style="flex:1"><span class="t">${t.title}</span><br><span class="s">${t.quiz.length} Fragen${S.best[t.id]!=null?` · Bestwert ${S.best[t.id]}/${t.quiz.length}`:""}</span></span><span class="arrow">›</span></button></div>`).join("")}</div>`;
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.q));
   return;
  }
  if(Q.i>=Q.qs.length){
   const n=Q.qs.length,p=Math.round(Q.score/n*100);
-  if(S.quizFilter!=="alle"){S.best[S.quizFilter]=Math.max(S.best[S.quizFilter]||0,Q.score);save()}
+  if(S.quizFilter!=="alle"&&S.quizFilter!=="abr"){S.best[S.quizFilter]=Math.max(S.best[S.quizFilter]||0,Q.score);save()}
   const msg=p>=90?"Hervorragend! Das sitzt. 🌟":p>=70?"Gut gemacht! Fast alles drin. 💪":p>=50?"Solide Basis. Schau dir die Fehler nochmal an. 📖":"Lies das Thema nochmal in Ruhe, dann klappt's. 🙂";
   app.innerHTML=`<div class="fade"><div class="card" style="text-align:center"><h2>Ergebnis</h2>${FX.emoji(p)}<div class="big">${Q.score}/${n}</div><p>${msg}</p></div>
   ${Q.wrong.length?`<h3>Das solltest du wiederholen:</h3>${Q.wrong.map(w=>`<div class="card"><b>${w.q}</b><div class="explain ok" style="margin-top:8px">✓ ${w.o[w.a]}<br><span class="muted">${w.w}</span></div></div>`).join("")}`:""}
