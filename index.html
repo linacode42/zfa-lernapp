@@ -1108,21 +1108,29 @@ const TOPICS = [
 <div class="box why"><b class="lbl">Warum genau aufpassen?</b>Eine Wurzelkanalbehandlung hat viele Schritte, und viele Positionen werden <b>je Kanal</b> berechnet. Wer die Kanäle vergisst, verschenkt Geld.</div>
 <table>
 <tr><th>Schritt</th><th>BEMA (Kasse)</th><th>GOZ (privat)</th></tr>
-<tr><td>Trepanation (Zahn eröffnen)</td><td><b>31</b> (Trep1)</td><td>2390</td></tr>
-<tr><td>Vitalexstirpation, je Kanal</td><td><b>28</b> (VitE)</td><td>2360</td></tr>
+<tr><td>Vitalitätsprüfung (je Sitzung)</td><td><b>8</b> (ViPr)</td><td></td></tr>
+<tr><td><b>Zahn lebt:</b> Vitalexstirpation, je Kanal (Eröffnen ist hier schon drin)</td><td><b>28</b> (VitE)</td><td>2360</td></tr>
+<tr><td><b>Zahn tot:</b> Trepanation eines pulpatoten Zahnes, je Zahn</td><td><b>31</b> (Trep1)</td><td>2390</td></tr>
+<tr><td>Kofferdam</td><td><b>12</b> (bMF)</td><td></td></tr>
 <tr><td>Längenbestimmung elektrometrisch, je Kanal</td><td>(Röntgenmessaufnahme: Ä925a)</td><td>2400</td></tr>
 <tr><td>Aufbereitung, je Kanal</td><td><b>32</b> (WK)</td><td>2410</td></tr>
-<tr><td>Medikamentöse Einlage</td><td><b>34</b> (Med)</td><td></td></tr>
+<tr><td>Medikamentöse Einlage, je Zahn und Sitzung (provisorischer Verschluss ist drin)</td><td><b>34</b> (Med)</td><td>2430</td></tr>
 <tr><td>Wurzelfüllung, je Kanal</td><td><b>35</b> (WF)</td><td>2440</td></tr>
 </table>
 <p>Außerdem im BEMA: <b>27</b> (Pulp) Pulpotomie, <b>29</b> (Dev) Devitalisierung.</p>
 <h3>Wie viele Kanäle?</h3>
 <ul><li>Frontzähne: meist 1 · erster OK-Prämolar: meist 2 · OK-Molaren: 3 (oft 4) · UK-Molaren: meist 3</li></ul>
-<p>Beispiel Kasse, Zahn 36 mit 3 Kanälen: Trep1 1×, VitE 3×, WK 3×, WF 3×.</p>
+<p><b>Erste Frage immer: Lebt die Pulpa?</b> (Vitalitätsprüfung 8)</p>
+<ul>
+<li><b>Vital</b>, Zahn 36 mit 3 Kanälen: 28 VitE 3×, 32 WK 3×, 34 Med 1×, später 35 WF 3×. <b>Kein</b> 31!</li>
+<li><b>Tot</b>, Zahn 36 mit 3 Kanälen: 31 Trep1 1×, 32 WK 3×, 34 Med 1×, später 35 WF 3×. <b>Kein</b> 28!</li>
+</ul>
+<div class="box trap"><b class="lbl">Wichtigste Regel</b><b>28 und 31 nie zusammen</b> am selben Zahn. Und 31 nur einmal: Wird der Zahn nach einer Einlage wieder geöffnet, gibt es nicht nochmal 31.</div>
 <div class="box trap"><b class="lbl">Prüfungsfalle</b>Bei <b>Molaren</b> zahlt die Kasse die Wurzelbehandlung nur in bestimmten Fällen, z. B. wenn damit eine geschlossene Zahnreihe erhalten oder vorhandener Zahnersatz gesichert wird. Sonst: Privatleistung.</div>
-<div class="box tip"><b class="lbl">Eselsbrücke</b>BEMA-Ablauf: <b>31 → 28 → 32 → 34 → 35</b>. GOZ-Nummern steigen mit dem Ablauf: 23<b>9</b>0 auf, 24<b>0</b>0 messen, 24<b>1</b>0 feilen, 24<b>4</b>0 füllen.</div>`,
+<div class="box tip"><b class="lbl">Eselsbrücke</b>„Wer lebt, wird exstirpiert (28). Wer tot ist, wird trepaniert (31).“ Danach immer: <b>32 → 34 → 35</b>. GOZ-Nummern steigen mit dem Ablauf: 23<b>9</b>0 auf, 24<b>0</b>0 messen, 24<b>1</b>0 feilen, 24<b>4</b>0 füllen.</div>`,
  cards:[
-  ["BEMA Trepanation?","31 (Trep1)"],
+  ["BEMA Trepanation eines pulpatoten Zahnes?","31 (Trep1), je Zahn"],
+  ["Dürfen 28 und 31 am selben Zahn abgerechnet werden?","Nein: vital = 28, tot = 31"],
   ["BEMA Vitalexstirpation?","28 (VitE), je Kanal"],
   ["BEMA Aufbereitung?","32 (WK), je Kanal"],
   ["BEMA medikamentöse Einlage?","34 (Med)"],
@@ -1132,10 +1140,11 @@ const TOPICS = [
   ["Wann zahlt die Kasse Endo an Molaren?","Nur in bestimmten Fällen, z. B. um eine geschlossene Zahnreihe zu erhalten"]
  ],
  quiz:[
-  {q:"Welche BEMA-Position hat die Trepanation?",o:["28 (VitE)","31 (Trep1)","32 (WK)","35 (WF)"],a:1,w:"Trep1 = 31."},
+  {q:"Ein pulpatoter Zahn (ViPr negativ) wird eröffnet. Welche BEMA-Position?",o:["28 (VitE)","31 (Trep1)","32 (WK)","35 (WF)"],a:1,w:"Trep1 (31) gibt es beim pulpatoten Zahn. Beim vitalen Zahn ist das Eröffnen in 28 enthalten."},
+  {q:"Zahn 46 ist vital. Die Pulpa wird entfernt. Wird zusätzlich 31 (Trep1) berechnet?",o:["Ja, einmal","Ja, je Kanal","Nein, beim vitalen Zahn ist das Eröffnen in 28 drin","Nur bei Molaren"],a:2,w:"28 und 31 nie zusammen am selben Zahn."},
   {q:"Zahn 36 (3 Kanäle) wird aufbereitet. Was wird berechnet (Kasse)?",o:["1× 32 (WK)","3× 32 (WK)","3× 35 (WF)","3× 31 (Trep1)"],a:1,w:"WK wird je Kanal berechnet."},
   {q:"Welche BEMA-Position ist die Wurzelfüllung?",o:["34 (Med)","32 (WK)","35 (WF)","27 (Pulp)"],a:2,w:"WF = 35, je Kanal."},
-  {q:"Was wird bei der Trepanation an einem 3-kanaligen Zahn berechnet?",o:["Trep1 1×","Trep1 3×","Trep1 2×","Gar nicht"],a:0,w:"Der Zahn wird einmal eröffnet: Trep1 einmal."},
+  {q:"Ein pulpatoter Zahn mit 3 Kanälen wird trepaniert. Wie oft 31?",o:["Trep1 1×","Trep1 3×","Trep1 2×","Gar nicht"],a:0,w:"Der Zahn wird einmal eröffnet: Trep1 einmal."},
   {q:"Welche GOZ-Nummer hat die Aufbereitung je Kanal?",o:["2390","2400","2410","2440"],a:2,w:"2390 Trepanation, 2400 Längenbestimmung, 2410 Aufbereitung, 2440 Wurzelfüllung."},
   {q:"Was ist 34 (Med)?",o:["Medikamentöse Einlage","Medizinische Beratung","Medikamentenverordnung","Messung der Länge"],a:0,w:"Med = medikamentöse Einlage, z. B. Calciumhydroxid zwischen zwei Sitzungen."},
   {q:"Was gilt bei Wurzelbehandlungen an Molaren beim Kassenpatienten?",o:["Immer Kassenleistung","Nie Kassenleistung","Nur in bestimmten Fällen Kassenleistung","Nur bei Kindern"],a:2,w:"Zum Beispiel wenn eine geschlossene Zahnreihe erhalten oder vorhandener Zahnersatz gesichert wird."},
