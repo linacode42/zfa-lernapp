@@ -7,7 +7,7 @@ Lern-App für Lina (Ausbildung Zahnmedizinische Fachangestellte). Lina ist keine
 - `index.html` (Startseite + Wirtschaft), `patienten.html` (LF 2 + 3) und `kariestherapie.html` (LF 4 + 5), `abrechnung.html` (BEMA/GOZ, gleicher Aufbau wie die Fachkunde-Quiz) und `pruefung.html` (Prüfungsstil: Operatoren + Prüfungsfälle), jeweils eine eigenständige Datei (HTML, CSS, JS inline), keine Abhängigkeiten außer Google Fonts, kein Build-Schritt. Alle verlinken aufeinander.
 - Muss per Doppelklick und über GitHub Pages laufen. Kein Framework einführen, ohne zu fragen.
 - Mobile-first: Lina lernt hauptsächlich am Handy.
-- Inhalte liegen als Daten im Script: `TOPICS` (learn/cards/quiz), `CASES`, `RATES`; in `pruefung.html` `OPQ` und `FAELLE`. Neue Themen dort ergänzen, die Views bauen sich daraus.
+- Inhalte liegen als Daten im Script: `TOPICS` (learn/cards/quiz), `CASES`, `RATES`; in `pruefung.html` `OPQ` und `FAELLE`; in `patienten.html`/`kariestherapie.html` `DATA` (Kompaktwissen + Fragen) und `PLAN` (Schulthemen je Lernfeld, verweist auf `DATA`-Keys). Neue Themen dort ergänzen, die Views bauen sich daraus.
 - Animationen: Baustein `FX` (CSS + JS, in jeder Datei gleich, oben im Script). Nur `transform`/`opacity` animieren, keine Bibliotheken, `prefers-reduced-motion` respektieren. Änderungen daran in allen Dateien gleich machen.
 - Hell/Dunkel: Standard ist die Einstellung des Browsers, der Schalter (`FX.themeBtn()`) speichert die Wahl in `zfaLF_theme` und setzt `data-theme` auf `<html>` (kleines Script im `<head>` gegen Aufblitzen). Neue Farben immer als CSS-Variable mit Dunkel-Wert anlegen.
 - Fortschritt in `localStorage` (Präfix `zfaWi_` bzw. `zfaLF_`), immer in try/catch. Lerntage in Folge: `zfaLF_tage` (gemeinsam für alle Seiten).
