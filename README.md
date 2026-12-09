@@ -14,13 +14,13 @@ Beide Quiz-Apps haben eine Abhakliste **Themen aus der Schule** (`PLAN`, gespeic
 
 | Bereich | Was man dort macht |
 |---|---|
-| 📖 Lernen | 8 Themen mit Erklärungen, Eselsbrücken und Prüfungsfallen |
+| 📖 Lernen | 9 Themen mit Erklärungen, Eselsbrücken und Prüfungsfallen |
 | 🃏 Karten | Karteikarten zum Umdrehen, „Gewusst“ / „Nochmal“ |
 | ❓ Quiz | Fragen pro Thema oder Prüfungsmodus (15 gemischte Fragen) |
 | ⚖️ Fälle | Fallbeispiele zur Geschäftsfähigkeit |
 | 🧮 Rechnen | Rechentrainer Gehaltsabrechnung (Brutto → Netto → Auszahlung) |
 
-**Themen:** Gehaltsabrechnung, Arbeitsvertrag, Privates vs. öffentliches Recht, Rechtsquellen, Rechtssubjekte & Rechtsobjekte, Besitz & Eigentum, Rechtsfähigkeit, Geschäftsfähigkeit
+**Themen:** Gehaltsabrechnung, Arbeitsvertrag, Privates vs. öffentliches Recht, Rechtsquellen, Rechtssubjekte & Rechtsobjekte, Besitz & Eigentum, Rechtsfähigkeit, Geschäftsfähigkeit, Vertragsfreiheit & Grenzen
 
 ## Benutzen
 
