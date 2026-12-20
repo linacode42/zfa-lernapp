@@ -1,10 +1,11 @@
 # ZFA Lern-App 🦷
 
-Lern-App für die ZFA-Ausbildung. Fünf Teile:
+Lern-App für die ZFA-Ausbildung. Sechs Teile:
 
 - `index.html`: Lernthemen **Lernfeld 1** (Ausbildung, Gesundheitswesen, Sozialversicherung, Beruf), **Lernfeld 2** (Zahnaufbau, Gebiss & Zahnschema, Mundhöhle & Speichel, Anamnese), **Wirtschaft** und **Abrechnung (GOZ & BEMA, 1. und 2. Ausbildungsjahr)** mit Klassenarbeits-Modus
 - `patienten.html`: Quiz **Patienten betreuen** (LF 2 Patienten empfangen inkl. Mundhöhle/Rachen und Zähne, LF 3 Praxishygiene, LF 3 Infektionslehre & Hygienemanagement, Abrechnungsgrundlagen BEMA/GOZ), 73 Fragen
-- `kariestherapie.html`: Quiz **Karies- & Füllungstherapie** (LF 4 Kariestherapie inkl. Zahnentwicklung und Untersuchungsmethoden, LF 5 Anatomie Schädel/Kiefergelenk/Muskeln, Schmerzausschaltung, Endodontie und Nervensystem, inkl. BEMA/GOZ), 162 Fragen. Schmerzausschaltung ausführlich für die LF-5-Klausur (Wirkung, Wirkstoffe, Injektionstechniken OK/UK, Instrumente, Assistenz, Risikopatienten, Zwischenfälle, Notfall, Narkose, Abrechnung)
+- `kariestherapie.html`: Quiz **Karies- & Füllungstherapie** (LF 4 Kariestherapie inkl. Zahnentwicklung und Untersuchungsmethoden, LF 5 Anatomie Schädel/Kiefergelenk/Muskeln, Endodontie und Nervensystem, inkl. BEMA/GOZ), 103 Fragen
+- `anaesthesie.html`: Quiz **Anästhesie** (LF 5 Schmerzausschaltung für die Klausur am 19.01.2027: Grundlagen & Wirkstoffe, Injektionstechniken OK/UK, Instrumente/Assistenz/Abrechnung, Risikopatienten & Zwischenfälle), 59 Fragen
 - `abrechnung.html`: Quiz **Abrechnung** (Klassenarbeit Endo nach BEMA, Grundlagen, Füllungen/Röntgen/Endo, Chirurgie & Prophylaxe, Zahnersatz & Festzuschüsse, Mehr Nummern & typische Fehler), 102 Fragen, dazu 10 Endo-Fälle zum Selbst-Abrechnen (`CASES`)
 - `pruefung.html`: **Prüfung üben**: Operatoren-Training („Nennen“, „Erläutern“, „Begründen“ …) und Prüfungsfälle im Stil der schriftlichen Prüfungen der Zahnärztekammer Niedersachsen, dazu Abrechnungsfälle (BEMA, GOZ/GOÄ, Festzuschüsse) mit Abrechnungstabelle wie im ZKN-Muster
 
